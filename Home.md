@@ -1,16 +1,18 @@
 # Welcome
 Welcome to the dllee_unified wiki, repository for image based reconstruction and analysis code.
 
-<img align="right" src="https://www.nevis.columbia.edu/~vgenty/public/FlippedNuFlux2.png">
+<img align="right" width="40%" height="40%" src="https://www.nevis.columbia.edu/~vgenty/public/FlippedNuFlux2.png">
 
 ## What is it?
-aho
+A collection of software.
 
-* Geo2D
-* LArLite
-* LArCV
-* LArOpenCV
-* LArLiteCV
+* [Geo2D](https://github.com/LArbys/Geo2D)
+* [LArLite](https://github.com/larlight/larlite/tree/dlreco)
+   * [HitRemoval](https://github.com/vgenty/HitRemoval/tree/feature/multi_vertex)
+* [LArCV](https://github.com/LArbys/LArCV)
+* [LArOpenCV](https://github.com/NevisUB/LArOpenCV/tree/fmwk_update)
+* [LArLiteCV](https://github.com/LArbys/larlitecv)
+   * [LLCVProcessor](https://github.com/LArbys/LLCVProcessor)
 
 ## How can I do it?
 * Learn how to run downstream production [here](https://github.com/LArbys/dllee_unified/wiki/Downstream-Production)
