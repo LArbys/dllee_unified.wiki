@@ -12,6 +12,7 @@ We briefly remind new analyzers of the DL analysis chain...
 (4) Candidate Vertex Finding
 
 (5) 3D Reconstruction
+     -> We're here for this discussion!
 
 At each stage of the production chain a number of larcv data products and analysis files are produced. These various analysis files contain many analysis variables of interest to various experts for a particular analysis chain stage, however the primary file of interest to new analyzers will be a consolidated 'final' ROOT file which is produced after stage 5 above. This ROOT file is not fully inclusive of all analysis variables generated in the chain, but contains a curated selection of potentially useful variables for final analysis. This file contains two final TTrees, one from the nue analysis and one from the numu. Output and is described first below. Files produced at earlier stages are referenced below the break.
 
