@@ -2,10 +2,15 @@
 <img align="right" width="20%" height="20%" 
  src="https://www.nevis.columbia.edu/~vgenty/public/pandas_root2.png">
 We briefly remind new analyzers of the DL analysis chain...
+
 (1) Optical PreCuts
+
 (2) Cosmic Tagging & ROI Finding
+
 (3) SSNet Pixel Labeling
+
 (4) Candidate Vertex Finding
+
 (5) 3D Reconstruction
 
 At each stage of the production chain a number of larcv data products and analysis files are produced. These various analysis files contain many analysis variables of interest to various experts for a particular analysis chain stage, however the primary file of interest to new analyzers will be a consolidated 'final' ROOT file which is produced after stage 5 above. This ROOT file is not fully inclusive of all analysis variables generated in the chain, but contains a curated selection of potentially useful variables for final analysis. This file contains two final TTrees, one from the nue analysis and one from the numu. Output and is described first below. Files produced at earlier stages are referenced below the break.
@@ -28,31 +33,31 @@ Ask Jarrett or Vic (numu or nue respectively)! There is a chance this variable e
 |subrun    | `int`     | Subrun ID|
 |event     | `int`     | Event ID|
 |num_croi  | `int`     | Number of cROI|
-|num_vertex| `int`     | Number of reco vertex|
+|num_vertex| `int`     | Number of reco vertex for this event|
 
 **MC Truth**
 
 | **Key**  | **Value** | **Description**  |
 | -------- | ----------| ---------------- |
 | nu_pdg   |   `int`   | Neutrino [PDG code](https://www.nevis.columbia.edu/~vgenty/public/nu_pdgs.png) |
-| selected1L1P|`int`   | 1L1P signal filter |
-| true_nu_E|   `float` | True neutrino energy |
+| selected1L1P|`int`   | is this event 1L1P at MC truth level |
+| true_nu_E|   `float` | True neutrino energy (MeV) |
 | true_vertex| `int[3]`| True neutrino interaction vertex |
-| inter_type|  `int`   | Neutrino interaction type |
-| inter_mode|  `int`   | Neutrino interaction mode | 
-| true_proton_E| `float`|  True proton deposited energy |
-| true_electron_E| `float`| True electron deposited energy (nue only, mcshower) |
+| inter_type|  `int`   | Neutrino interaction type (CCQE,DIS,CCpi0, ect) |
+| inter_mode|  `int`   | Neutrino interaction mode (CC-0 or NC-1)| 
+| true_proton_E| `float`|  True proton deposited energy (MeV) |
+| true_electron_E| `float`| True electron deposited energy (MeV) (nue only, mcshower) |
 | true_proton_dR|  `float[3]`| True proton direction |
-|true_muon_dR| `float[3]`| True muon direction (numu only)|
-|true_electron_dR| `float[3]`| True electron direction (nue only)|
-|true_proton_theta| `float`| True proton angle w.r.t beam |
-|true_muon_theta| `float`| True proton angle w.r.t beam (numu only)|
-|true_electron_theta| `float`| True electron angle w.r.t beam (nue only)|
-|true_proton_phi| `float`| True proton planar angle |
-|true_muon_phi| `float`| True proton planar angle (numu only)|
-|true_electron_phi| `float`| True electron planar angle (nue only)|
-|true_opening_angle| `float`| True lepton - proton opening angle |
-|true_proton_ylen| `float`| True proton length projected onto Y plane |
+| true_muon_dR| `float[3]`| True muon direction (numu only)|
+| true_electron_dR| `float[3]`| True electron direction (nue only)|
+| true_proton_theta| `float`| True proton angle w.r.t beam |
+| true_muon_theta| `float`| True proton angle w.r.t beam (numu only)|
+| true_electron_theta| `float`| True electron angle w.r.t beam (nue only)|
+| true_proton_phi| `float`| True proton planar angle |
+| true_muon_phi| `float`| True proton planar angle (numu only)|
+| true_electron_phi| `float`| True electron planar angle (nue only)|
+| true_opening_angle| `float`| True lepton - proton opening angle |
+| true_proton_ylen| `float`| True proton length projected onto Y plane |
 
 **Reco-Truth Match**
 
@@ -78,13 +83,15 @@ Ask Jarrett or Vic (numu or nue respectively)! There is a chance this variable e
 | -------- | ----------| ---------------- |
 | CosmicLL      | `float`| NuMu v. cosmic likelihood |
 | NuBkgLL       | `float`| NuMu v. background likelihood |
-| PassCuts      | `int`  | Pass the precuts (num. tracks==2?)|
-| VtxAlgo       | `int`  | Algorithm ID for reco vertex |
+| PassCuts      | `int`  | Passes all selection cuts*|
+| VtxAlgo       | `int`  | Algorithm ID for reco vertex (track = 3, shower = 4)|
 | NTracks       | `int`  | Number of reconstructed tracks |
 | N5cmTracks    | `int`  | Number of reconstructed tracks |
 | InFiducial    | `int`  | Vertex inside fiducial volume |
 | Good3DReco    | `int`  | Well reconstructed according to Adrien |
-| AnythingRecod | `int`  | Not sure |
+| AnythingRecod | `int`  | Did the 3D track reco find anything near the vertex |
+
+*The numu selection cuts occur before a LL value is computed and requires a vertex to have been found by the track algorithm (VtxAlgo == 3), have precisely 2 tracks (NTracks == 2), and be inside the 10 cm fiducial volume (InFiducial == 1)
 
 ***Nue Analysis***
 
