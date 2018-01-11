@@ -1,10 +1,24 @@
 ### Introduction
 <img align="right" width="20%" height="20%" 
  src="https://www.nevis.columbia.edu/~vgenty/public/pandas_root2.png">
-At each stage of downstream production a number of larcv data product and analysis files are produced. The file of interest to analyzer is the final TTree output and is described first. Files produced at earlier stages are referenced below the break.
+We briefly remind new analyzers of the DL analysis chain...
+(1) Optical PreCuts
+(2) Cosmic Tagging & ROI Finding
+(3) SSNet Pixel Labeling
+(4) Candidate Vertex Finding
+(5) 3D Reconstruction
+
+At each stage of the production chain a number of larcv data products and analysis files are produced. These various analysis files contain many analysis variables of interest to various experts for a particular analysis chain stage, however the primary file of interest to new analyzers will be a consolidated 'final' ROOT file which is produced after stage 5 above. This ROOT file is not fully inclusive of all analysis variables generated in the chain, but contains a curated selection of potentially useful variables for final analysis. This file contains two final TTrees, one from the nue analysis and one from the numu. Output and is described first below. Files produced at earlier stages are referenced below the break.
 
 ### Final TTree
-The final TTree contains a set of high level MC and reconstructed variables for analysis in ROOT file format. In production this file is named `dllee_analysis_%d.root`. Two trees exists in the output file. The first tree is called `nue_ana_tree` and contains reconstructed information for nue vertex candidates. The second tree is called `numu_ana_tree` and contains reconstructed information for numu vertex candidates. A single event is stored per TTree entry with the variables listed below.
+The final TTree is in basic ROOT format. The ROOT file contains a set of high level MC truth and various reconstructed variables. In production this file is named `dllee_analysis_%d.root`. This file contains two trees. The first tree is called `nue_ana_tree` and contains reconstructed information for nue vertex candidates. The second tree is called `numu_ana_tree` and contains reconstructed information for numu vertex candidates. A single event is stored per TTree entry with the variables listed below. 
+
+So each entry in the TTree corresponds to a particular reconstructed vertex. While upstream there may have been multiple vertices found for a given event, there will be only one vertex per event in this final TTree as only the 'best' candidate vertex has been copied into this file. Best as defined by the vertex with higher likelihood.
+
+**What if I don't see a variable in this final file that I think would be super useful for my analysis???**
+
+Ask Jarrett or Vic (numu or nue respectively)! There is a chance this variable exists and simply didn't occur to us as likely being useful, and so was not copied into the final TTrees for the sake of keeping them trim. If this is the case we can easily add it to these trees. Otherwise we can work together on the best way to obtain a new variable that you think will be useful.      
+
 
 **Identifiers**
 
