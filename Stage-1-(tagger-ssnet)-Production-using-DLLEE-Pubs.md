@@ -17,6 +17,8 @@ Running the DLLEE production through the DL LEE Pubs involves the following:
 * Importing a set of files into the DLLEE Pubs database. For each file, we create an entry in the database with an index made of `(run,subrun)`. We also store the location of the file in a `filepaths` table.
 * Configuring each step of the chain through a pubs project config file
 
+# Pre-reqs: setting up PUBS
+
 ## Getting an account to the Tufts cluster
 
 First, you need (1) a Tufts affiliate account, (2) an account on the Tufts HPC, and (3) access to the `wongjiradlab` grid storage area.  To get (1), ask Taritree to request an account. Once an account is made, go to the Tufts HPC website and request access to the cluster. In the request form, there is a box to provide details. Indicate you are working with Prof. Wongjirad. Also, indicate that you request access to the `wongjiradlab` storage area.
@@ -62,4 +64,62 @@ Go into the pubs folder you created and run
     Setting up PUBS for non-uboonepro account...
     No special setup done for the server [hidden]
 
+# Setting up the Production Chain for a new set of files
 
+## Option 1: importing a fixed data set
+
+### Transfer your files to Tufts
+
+The scripts we will use expect a certain directory structure for the files you'll be processing.  Somewhere in the `wongjiradlab` area (`/cluster/tufts/wongjiradlab`) create a folder for the data that itself contains the following folders
+
+    > mkdir mydata
+    > mkdir mydata/larcv
+    > mkdir mydata/larcvtruth
+    > mkdir mydata/larlite
+
+As one might expect, the following types of files goes into the following folders:
+
+    * `larcv`: larcv files that contain the `wire` and `pmt` image2d trees
+    * `larlite`: all larlite files, `opreco`, `reco2d`, and `mcinfo` (the latter only if MC events, of course)
+    * `larcvtruth`: larcv files that contain the truth image trees: `segment`, `instance`, `ancestor`
+
+
+### Make a (run,subrun) catalogue file for your data
+
+Next, go to your pubs folder.  Go to `dlleepubs/runtable`.
+
+In this folder you will find a slurm submission script, `submit.sh`.  Open it an edit the following lines
+
+    SUPERADIR=/cluster/kappa/90-days-archive/wongjiradlab/[your folder]/larcv
+    LARLITEDIR=/cluster/kappa/90-days-archive/wongjiradlab/[your folder]/larlite
+    SUPERATRUTH=/cluster/kappa/90-days-archive/wongjiradlab/[your folder]/larcvtruth
+
+For data, there will not be any larcv truth images, so leave this variable blank.
+
+*Note*: The folders all start with `/cluster/kappa/90-days-archive/wongjiradlab`.  When running on the worker nodes, the network storage drives are accessed via that path.
+
+Launch `extract_runlist.py` to run on the cluster.
+
+    > sbatch submit.sh
+
+Depending on the size of your dataset, this could take awhile.  What the script is doing is cataloguing each file in the data set, and pairing larcv and larlite files by `(run,subrun)` of the first entry in each file.  
+
+To check when the job is finished, you can query the job manager as to the state of your job:
+
+    > squeue -u [your username]
+
+When nothing returns, this means your job is done.
+
+You should find a `filelist.txt` in the same folder you launched the job from. An example of what's inside:
+
+```
+7562 	12 	603 	supera:/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8v5/run1_extbnb/larcv/larcv_wholeview_f784e0a2-bf2f-4e4e-b724-fa6dbd80f293.root 	opreco:/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8v5/run1_extbnb/larlite/larlite_opreco_6304f2be-491f-4271-9efc-25b7a542ec23.root 	reco2d:/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8v5/run1_extbnb/larlite/larlite_reco2d_ae4e843b-b203-4ab9-bcbb-7f9a80e35b48.root 
+
+7562 	47 	2358 	supera:/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8v5/run1_extbnb/larcv/larcv_wholeview_4557dda9-7d6a-4deb-acfa-a825b5c4d1d4.root 	opreco:/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8v5/run1_extbnb/larlite/larlite_opreco_1ba60398-aba6-475e-a6ca-e72a28f3505d.root 	reco2d:/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8v5/run1_extbnb/larlite/larlite_reco2d_8fd83245-5478-4ab8-8a73-92e5f9c67e05.root 
+
+7562 	71 	3552 	supera:/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8v5/run1_extbnb/larcv/larcv_wholeview_8a00d52e-4d60-4002-94ed-47bcae9a2649.root 	opreco:/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8v5/run1_extbnb/larlite/larlite_opreco_4763fff7-76fe-4d4d-8b56-472ce9e1d92e.root 	reco2d:/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8v5/run1_extbnb/larlite/larlite_reco2d_1c551b47-c74f-40b2-96ea-0269ae6d9e52.root 
+
+7562 	109 	5451 	supera:/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8v5/run1_extbnb/larcv/larcv_wholeview_7a6fce4e-09ef-4513-9f19-37fb62e8f174.root 	opreco:/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8v5/run1_extbnb/larlite/larlite_opreco_f89394f9-c844-410c-9ee1-1e34cc19fa62.root 	reco2d:/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8v5/run1_extbnb/larlite/larlite_reco2d_68cac8b9-8fac-4bbc-9d3b-9f05dc59635e.root 
+
+7562 	165 	8252 	supera:/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8v5/run1_extbnb/larcv/larcv_wholeview_dfdc5e29-f2d2-4efd-93c2-f95151fe921e.root 	opreco:/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8v5/run1_extbnb/larlite/larlite_opreco_13038257-8317-483c-876a-d1672ca0617e.root 	reco2d:/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8v5/run1_extbnb/larlite/larlite_reco2d_37bdcd68-490b-42fb-a766-051a9a605d9e.root 
+```
