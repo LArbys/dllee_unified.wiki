@@ -14,8 +14,8 @@ The DL LEE pubs configuration consists of the following series of projects
 * likelihood: calculate various quantities per track and shower and use them in a likelihood-based selection to pick the best vertex candidate per event
 
 Running the DLLEE production through the DL LEE Pubs involves the following:
-* importing a set of files into the DLLEE Pubs database. For each file, we create an entry in the database with an index made of `(run,subrun)`. We also store the location of the file in a `filepaths` table.
-* configuring each step of the chain through a pubs project config file
+* Importing a set of files into the DLLEE Pubs database. For each file, we create an entry in the database with an index made of `(run,subrun)`. We also store the location of the file in a `filepaths` table.
+* Configuring each step of the chain through a pubs project config file
 
 ## Getting an account to the Tufts cluster
 
@@ -40,10 +40,10 @@ Next, activate the `dlleepubs` submodule. The repository for this submodule is [
     > git submodule init
     Submodule 'dllee_stream' (https://github.com/larbys/dlleepubs) registered for path 'dlleepubs'
     > git submodule update
-    Cloning into '/cluster/home/twongj01/test/pubs/dlleepubs'...
-Submodule path 'dlleepubs': checked out '2f9036e9e8e099f3501ad697558ebc8dd8d09660'
+    Cloning into '/cluster/home/[username]/pubs/dlleepubs'...
+    Submodule path 'dlleepubs': checked out '[some hash]'
 
-Next, setup the SSL certificates needed to talk to the DLLEE pubs database server. To do this, ask Taritree for a pair of certificates: `postgresql.crt` and `postgresql.key`.
+Next, set up the SSL certificates needed to talk to the DLLEE pubs database server. To do this, ask Taritree for a pair of certificates: `postgresql.crt` and `postgresql.key`.
 
 Make a folder in your home directory for them:
 
