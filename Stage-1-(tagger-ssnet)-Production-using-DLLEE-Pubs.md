@@ -143,6 +143,7 @@ This option is for setting up a "drop" box where one deposits files and a DLLEE 
 
 # configuring the series of projects to process the data
 
+## Making the configuration file
 After setting up the dataset, we need to configure the projects that process the files.
 
 The easiest thing to do is to modify an existing project file. Configuration files are in `[pubs_folder]/dlleepubs/cfg/`.  We have provided templates for stage 1 files:
@@ -152,3 +153,12 @@ The easiest thing to do is to modify an existing project file. Configuration fil
 
 In the templates, replace `DATASET` with the `[datasetname]` you used when running `define_project.py`.
 
+If you want to control which projects are activated, set the `ENABLED` flag for a given project.
+
+## Register project with pubs
+
+Go back to the top-level pubs directory.  From there, we can register the configuration using
+
+    > ./sbin/register_project [cfg file]
+
+Note that if you want to change a configuration parameter, edit your cfg file and then use the same command above to update the database.
