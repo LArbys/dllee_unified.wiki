@@ -84,7 +84,7 @@ As one might expect, the following types of files goes into the following folder
     * `larcvtruth`: larcv files that contain the truth image trees: `segment`, `instance`, `ancestor`
 
 
-### Make a (run,subrun) catalogue file for your data
+### Make a (run,subrun) catalog file for your data
 
 Next, go to your pubs folder.  Go to `dlleepubs/runtable`.
 
@@ -102,7 +102,7 @@ Launch `extract_runlist.py` to run on the cluster.
 
     > sbatch submit.sh
 
-Depending on the size of your dataset, this could take awhile.  What the script is doing is cataloguing each file in the data set, and pairing larcv and larlite files by `(run,subrun)` of the first entry in each file.  
+Depending on the size of your dataset, this could take awhile.  What the script is doing is cataloguing each file in the data set, and pairing larcv and larlite files by `(run,subrun,event)` of the first entry in each file.  
 
 To check when the job is finished, you can query the job manager as to the state of your job:
 
@@ -123,3 +123,15 @@ You should find a `filelist.txt` in the same folder you launched the job from. A
 
 7562 	165 	8252 	supera:/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8v5/run1_extbnb/larcv/larcv_wholeview_dfdc5e29-f2d2-4efd-93c2-f95151fe921e.root 	opreco:/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8v5/run1_extbnb/larlite/larlite_opreco_13038257-8317-483c-876a-d1672ca0617e.root 	reco2d:/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8v5/run1_extbnb/larlite/larlite_reco2d_37bdcd68-490b-42fb-a766-051a9a605d9e.root 
 ```
+
+### Import the list of files into the DLLEE Pubs database
+
+First, come up with a name for your dataset.  Past examples include:
+
+* `mcc8v4_cocktail_p00`: part 0 of the MCC8.4 BNB+cosmic MC "cocktail" files
+* `mcc8v6_extbnb`: EXT BNB files processed with the MCC8.5-tagged version of `uboonecode`
+
+Then, run `define_project.py` with
+
+    > python define_project.py datasetname
+
