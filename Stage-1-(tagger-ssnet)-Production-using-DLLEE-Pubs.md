@@ -145,4 +145,4 @@ This option is for setting up a "drop" box where one deposits files and a DLLEE 
 
 After setting up the dataset, we need to configure the projects that process the files.
 
-The easiest thing to do is to modify an existing project file. Configuration files are in `[pubs-folder]/dlleepubs/cfg/`.
+The easiest thing to do is to modify an existing project file. Configuration files are in `[pubs_folder]/dlleepubs/cfg/`.
