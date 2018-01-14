@@ -15,7 +15,7 @@ A collection of software.
    * [LLCVProcessor](https://github.com/LArbys/LLCVProcessor)
 
 ## How can I do it?
-* Setup the DLLEE-Pubs "stage1" production (tagger+ssnet) for some set of files [here]()
+* Setup the DLLEE-Pubs "stage1" production (tagger+ssnet) for some set of files [here](https://github.com/LArbys/dllee_unified/wiki/Stage-1-(tagger-ssnet)-Production-using-DLLEE-Pubs)
 * Learn how to run downstream production [here](https://github.com/LArbys/dllee_unified/wiki/Downstream-Production)
 * Learn how to interpret the analysis output file [here](https://github.com/LArbys/dllee_unified/wiki/Downstream-Output-Format) 
 
