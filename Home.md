@@ -22,7 +22,7 @@ A collection of software.
 
 ## DL LEE Pubs Status Page
 
-[here](http://nudot.lns.mit.edu/taritree/dlleepubsummary.html)
+Go [here](http://nudot.lns.mit.edu/taritree/dlleepubsummary.html) for the status of DL LEE projects. Updated every minute.
 
 ***
 
