@@ -133,7 +133,7 @@ First, come up with a name for your dataset.  Past examples include:
 
 Then, run `define_project.py` with
 
-    > python define_project.py datasetname
+    > python define_project.py [datasetname]
 
 ## Option 2: importing files into a dropbox
 
@@ -145,4 +145,10 @@ This option is for setting up a "drop" box where one deposits files and a DLLEE 
 
 After setting up the dataset, we need to configure the projects that process the files.
 
-The easiest thing to do is to modify an existing project file. Configuration files are in `[pubs_folder]/dlleepubs/cfg/`.
+The easiest thing to do is to modify an existing project file. Configuration files are in `[pubs_folder]/dlleepubs/cfg/`.  We have provided templates for stage 1 files:
+
+* `stage1_mc_template.cfg`: for MC files (i.e. expects there to be MC Truth information/images)
+* `stage1_data_template.cfg`: for data files (or MC files w/o truth information)
+
+In the templates, replace `DATASET` with the `[datasetname]` you used when running `define_project.py`.
+
