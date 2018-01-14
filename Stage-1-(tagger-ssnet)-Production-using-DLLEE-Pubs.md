@@ -135,3 +135,12 @@ Then, run `define_project.py` with
 
     > python define_project.py datasetname
 
+## Option 2: importing files into a dropbox
+
+This option is for setting up a "drop" box where one deposits files and a DLLEE pubs project will find it, move it into a folder for the production files.
+
+*NOT SETUP YET*
+
+# configuring the series of projects to process the data
+
+baka
