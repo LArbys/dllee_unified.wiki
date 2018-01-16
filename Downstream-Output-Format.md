@@ -44,7 +44,7 @@ Ask Jarrett or Vic (numu or nue respectively)! There is a chance this variable e
 | selected1L1P|`int`   | is this event 1L1P at MC truth level |
 | true_nu_E|   `float` | True neutrino energy (MeV) |
 | true_vertex| `int[3]`| True neutrino interaction vertex |
-| inter_type|  `int`   | Neutrino interaction type (CCQE,DIS,CCpi0, ect) |
+| inter_type|  `int`   | Neutrino interaction type code (CCQE,DIS,CCpi0, ect) (https://github.com/LArbys/LArCV/wiki/ROI-Interaction-Information-Codes) |
 | inter_mode|  `int`   | Neutrino interaction mode (CC-0 or NC-1)| 
 | true_proton_E| `float`|  True proton deposited energy (MeV) |
 | true_electron_E| `float`| True electron deposited energy (MeV) (nue only, mcshower) |
