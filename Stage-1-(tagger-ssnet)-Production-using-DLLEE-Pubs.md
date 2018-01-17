@@ -19,6 +19,12 @@ Running the DLLEE production through the DL LEE Pubs involves the following:
 
 # Pre-reqs: setting up PUBS
 
+## Production versus Test database
+
+We provide a test database (`procdb_test`) and production (`procdb`) database. Please use the test database to try out new configurations or to get use to the system. This way if something goes wrong, we can simply destroy the test database and start over.  
+
+To choose one over the other, make sure below to setup the PUBS environment on Tufts with `config/dlleepubs_test_conf.sh`.
+
 ## Getting an account to the Tufts cluster
 
 First, you need (1) a Tufts affiliate account, (2) an account on the Tufts HPC, and (3) access to the `wongjiradlab` grid storage area.  To get (1), ask Taritree to request an account. Once an account is made, go to the Tufts HPC website and request access to the cluster. In the request form, there is a box to provide details. Indicate you are working with Prof. Wongjirad. Also, indicate that you request access to the `wongjiradlab` storage area.
