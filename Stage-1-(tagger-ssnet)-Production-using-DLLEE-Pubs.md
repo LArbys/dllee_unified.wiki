@@ -15,7 +15,7 @@ The DL LEE pubs configuration consists of the following series of projects
 
 Running the DLLEE production through the DL LEE Pubs involves the following:
 * Importing a set of files into the DLLEE Pubs database. For each file, we create an entry in the database with an index made of `(run,subrun)`. We also store the location of the file in a `filepaths` table.
-* Configuring each step of the chain through a pubs project config file
+* Configuring each step of the chain through a PUBS project config file
 
 # Pre-reqs: setting up PUBS
 
@@ -23,7 +23,20 @@ Running the DLLEE production through the DL LEE Pubs involves the following:
 
 We provide a test database (`procdb_test`) and production (`procdb`) database. Please use the test database to try out new configurations or to get use to the system. This way if something goes wrong, we can simply destroy the test database and start over.  
 
-To choose one over the other, make sure below to setup the PUBS environment on Tufts with `config/dlleepubs_test_conf.sh`.
+To choose one over the other, make sure below to set up the PUBS environment on Tufts with `config/dlleepubs_test_conf.sh`.
+
+If you want to check which one you set up, you can run: `./bin/list_all_projects` from the PUBS top directory.
+
+```
+[twongj01@[redacted] pubs]$ ./bin/list_all_projects 
+[ DEBUG   ] pub_logger (L: 81 ) >> {_add_logger} OPENED LOGGER pubdb_conn
+[ DEBUG   ] pub_logger (L: 81 ) >> {_add_logger} OPENED LOGGER list_all_projects
+[ INFO    ] pubdb_conn (L: 110) >> {_connect} Connected to DB: ([redacted],None,procdb_test,[redacted],XXX) @ 2018-01-17 08:55:53
+[ DEBUG   ] pubdb_api (L: 103) >> {execute}  SELECT Project,Command,Server,SleepAfter,RunTable,Frequency,StartRun,StartSubRun,Email,Enabled,Resource FROM ListProject()
+No project found... aborting!
+```
+
+Note the line with `Connected to DB`. You should see `procdb_test`.
 
 ## Getting an account to the Tufts cluster
 
@@ -64,9 +77,18 @@ Copy the files into this folder. Change the permission for both:
 
 ## Setting up the DL LEE pubs environment variables (needed each time you log into the job server)
 
+### Production Database
+
 Go into the pubs folder you created and run
 
     > source setup_pubs.sh
+    Setting up PUBS for non-uboonepro account...
+    No special setup done for the server [hidden]
+
+### Test Database
+
+    > source config/setup.sh
+    > source config/dlleepubs_test_conf.sh
     Setting up PUBS for non-uboonepro account...
     No special setup done for the server [hidden]
 
