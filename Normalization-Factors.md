@@ -35,3 +35,12 @@ Definition prod_reco_optfilter_bnb_v11_mcc8 contains 19188 files
 Warning!! BNB data for some of the requested runs/subruns is not in the database.
 Runs missing BNB data (number of subruns missing the data): 5113 (1),
 ```
+
+## Run 1: 5e19 (unblind BNB)
+
+```
+[ tmw@uboonebuild01 dlprod_test ]$ python /uboone/app/users/tmw/projects/dlprod_test/datainfo/getDataInfo.py -d prod_reco_optfilter_bnb_v11_unblind_mcc8
+Definition prod_reco_optfilter_bnb_v11_unblind_mcc8 contains 4110 files
+           EXT         Gate2        E1DCNT        tor860        tor875   E1DCNT_wcut   tor860_wcut   tor875_wcut
+       5888530      11578672      11583581     4.963e+19     4.957e+19      11066504     4.962e+19     4.956e+19
+```
