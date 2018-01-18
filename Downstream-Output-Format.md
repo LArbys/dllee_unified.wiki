@@ -1,25 +1,27 @@
 ### Introduction
 <img align="right" width="20%" height="20%" 
  src="https://www.nevis.columbia.edu/~vgenty/public/pandas_root2.png">
-We briefly remind new analyzers of the DL analysis chain...
+There are 6 steps in the reconstruction and analysis chain:
 
-(1) Optical PreCuts
+1. Optical PreCuts
+2. Cosmic Tagging & ROI Finding
+3. SSNet Pixel Labeling
+4. Candidate Vertex Finding
+5. 3D Reconstruction (track, shower, +PID)
+6. Selection
 
-(2) Cosmic Tagging & ROI Finding
-
-(3) SSNet Pixel Labeling
-
-(4) Candidate Vertex Finding
-
-(5) 3D Reconstruction
-     -> We're here for this discussion!
-
-At each stage of the production chain a number of larcv data products and analysis files are produced. These various analysis files contain many analysis variables of interest to various experts for a particular analysis chain stage, however the primary file of interest to new analyzers will be a consolidated 'final' ROOT file which is produced after stage 5 above. This ROOT file is not fully inclusive of all analysis variables generated in the chain, but contains a curated selection of potentially useful variables for final analysis. This file contains two final TTrees, one from the nue analysis and one from the numu. Output and is described first below. Files produced at earlier stages are referenced below the break.
+At each stage of a number of larcv data products and analysis files are produced. These analysis files contain variables of interest to experts for a particular analysis chain stage, however the primary file of interest to new analyzers will be a consolidated 'final' ROOT file which is produced at the end. This ROOT file is not fully inclusive of all analysis variables generated in the chain, but contains a curated selection of potentially useful variables for final analysis. 
 
 ### Final TTree
-The final TTree is in basic ROOT format. The ROOT file contains a set of high level MC truth and various reconstructed variables. In production this file is named `dllee_analysis_%d.root`. This file contains two trees. The first tree is called `nue_ana_tree` and contains reconstructed information for nue vertex candidates. The second tree is called `numu_ana_tree` and contains reconstructed information for numu vertex candidates. A single event is stored per TTree entry with the variables listed below. 
 
-So each entry in the TTree corresponds to a particular reconstructed vertex. While upstream there may have been multiple vertices found for a given event, there will be only one vertex per event in this final TTree as only the 'best' candidate vertex has been copied into this file. Best as defined by the vertex with higher likelihood.
+The ROOT file contains a set of high level MC truth and various reconstructed variables. In production this file is named `dllee_analysis_%d.root`. This file contains two trees. 
+
+* The first tree is called `nue_ana_tree` and contains reconstructed information for nue vertex candidates. 
+* The second tree is called `numu_ana_tree` and contains reconstructed information for numu vertex candidates. 
+
+A single event is stored per TTree entry with the variables listed below. 
+
+Each entry in the TTree corresponds to a particular reconstructed vertex. While upstream there may have been multiple vertices found for a given event, there will be only one vertex per event in this final TTree as only the 'best' candidate vertex has been copied into this file. Best as defined by the vertex with higher likelihood.
 
 **What if I don't see a variable in this final file that I think would be super useful for my analysis???**
 
@@ -48,9 +50,7 @@ Ask Jarrett or Vic (numu or nue respectively)! There is a chance this variable e
 | inter_mode|  `int`   | Neutrino interaction mode (CC-0 or NC-1)| 
 | true_proton_E| `float`|  True proton deposited energy (MeV) |
 | true_electron_E| `float`| True electron deposited energy (MeV) (nue only, mcshower) |
-| true_proton_dR|  `float[3]`| True proton direction |
-| true_muon_dR| `float[3]`| True muon direction (numu only)|
-| true_electron_dR| `float[3]`| True electron direction (nue only)|
+| true_muon_E| `float`| True muon deposited energy (MeV) (numu only, mctrack) |
 | true_proton_theta| `float`| True proton angle w.r.t beam |
 | true_muon_theta| `float`| True proton angle w.r.t beam (numu only)|
 | true_electron_theta| `float`| True electron angle w.r.t beam (nue only)|
@@ -91,8 +91,27 @@ Ask Jarrett or Vic (numu or nue respectively)! There is a chance this variable e
 | InFiducial    | `int`  | Vertex inside fiducial volume |
 | Good3DReco    | `int`  | Well reconstructed according to Adrien |
 | AnythingRecod | `int`  | Did the 3D track reco find anything near the vertex |
+|Muon_id        | `int`  | Muon track id |
+|Muon_PhiReco   | `float`| Muon thi|
+|Muon_ThetaReco  | `float`| Muon theta |
+|Muon_TrackLength | `float`| Muon track length|
+|Muon_dQdx        | `float`| Muon dQdx|
+|Muon_Trunc_dQdx1 | `float`| Muon truncated dQdx 1 sigma|
+|Muon_Trunc_dQdx3 | `float`| Muon truncated dQdx 3 sigma|
+|Muon_IonPerLen   | `float`| Muon ionization per length|
+|Muon_E           | `float`| Muon energy |
+|Proton_id        | `int`  | Proton track id|
+|Proton_PhiReco   | `float`| Proton phi |
+|Proton_ThetaReco | `float`| Proton theta |
+|Proton_TrackLength |`float`| Proton track length |
+|Proton_dQdx        |`float`| Proton dQdx|
+|Proton_Trunc_dQdx1 |`float`| Proton truncated dQdx 1 sigma|
+|Proton_Trunc_dQdx3 |`float`| Proton truncated dQdx 3 sigma|
+|Proton_IonPerLen   |`float`| Proton ionization per length |
+|Proton_E           |`float`| Proton energy |
 
-*The numu selection cuts occur before a LL value is computed and requires a vertex to have been found by the track algorithm (VtxAlgo == 3), have precisely 2 tracks (NTracks == 2), and be inside the 10 cm fiducial volume (InFiducial == 1)
+* The numu selection cuts occur before a LL value is computed and requires a vertex to have been found by the track algorithm (VtxAlgo == 3), have precisely 2 tracks (NTracks == 2), and be inside the 10 cm fiducial volume (InFiducial == 1).
+* Muon and proton are the longest and shortest tracks respectively.
 
 ***Nue Analysis***
 
@@ -103,20 +122,17 @@ Ask Jarrett or Vic (numu or nue respectively)! There is a chance this variable e
 | LLc_p         | `float` | Cosmic likelihood for proton particle (positive is more nue like) |
 | LLe_e         | `float` | Electron likelihood for electron particle (positive is more electron like) |
 | LLe_p         | `float` | Electron likelihood for proton particle (positive is more electron like) |
-| reco_proton_E | `float` | Reconstructed proton energy |
-| reco_proton_len| `float` | Reconstructed proton length |
-| reco_proton_ion| `float` | Reconstructed proton ionization |
+| reco_proton_id| `int`   | Proton track id|
+| reco_proton_E | `float` | Proton energy |
+| reco_proton_theta|`float`| Proton theta|
+| reco_proton_phi| `float` | Proton phi|
+| reco_proton_dEdx| `float` | Proton dE/dx @ start of track|
+| reco_proton_len| `float` | Proton length |
 | reco_proton_good| `int`  | Proton is reconstructed well |
-| reco_electron_E | `float` | Reconstructed electron energy |
-| reco_electron_dEdx| `float` | Reconstructed electron dE/dx|
-| reco_electron_dR | `float[3]` | Reconstructed electron direction |
+| reco_electron_E | `float` | Electron energy |
+
 | reco_total_E    | `float` | Sum of reconstructed proton and electron energy |
 
 
 ***
 ***
-
-### Vertex Reconstruction
-### Track Reconstruction
-### Shower Reconstruction
-### Nue LL Selection
