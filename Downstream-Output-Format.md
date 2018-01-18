@@ -128,11 +128,25 @@ Ask Jarrett or Vic (numu or nue respectively)! There is a chance this variable e
 | reco_proton_phi| `float` | Proton phi|
 | reco_proton_dEdx| `float` | Proton dE/dx @ start of track|
 | reco_proton_len| `float` | Proton length |
-| reco_proton_good| `int`  | Proton is reconstructed well |
-| reco_electron_E | `float` | Electron energy |
-
+| reco_electron_id   | `int`   | Electron particle id|
+| reco_electron_E    | `float` | Electron energy |
+| reco_electron_theta|`float`  | Electron theta|
+| reco_electron_phi  | `float` | Electron phi|
+| reco_electron_dEdx | `float` | Electron dE/dx @ trunk|
+| reco_electron_len  | `float` | Electron length |
 | reco_total_E    | `float` | Sum of reconstructed proton and electron energy |
 
 
+***PID Analysis***
+
+| **Key**  | **Value** | **Description**  |
+| -------- | ----------| ---------------- |
+| pid_inferred | `int`   | Cluster exists on plane |
+| pid_plane    | `int`   | Plane used for inference |
+| eminus_score | `float` | Electron score |
+| gamma_score  | `float` | Photon score |
+| muon_score   | `float` | Muon score |
+| pion_score   | `float` | Pion score |
+| proton_score | `float` | Proton score |
 ***
 ***
