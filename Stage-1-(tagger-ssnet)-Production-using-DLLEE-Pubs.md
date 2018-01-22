@@ -19,6 +19,15 @@ Running the DLLEE production through the DL LEE Pubs involves the following:
 
 # Pre-reqs: setting up PUBS
 
+## Installing `psycopg2` to your "user" folder.
+
+PUBS requires the python postgres API `psycopg2`.  To install it you need to
+
+* first load python 2.7.6, which is available on the Tufts machines using: `module load python/2.7.6`
+* next, install pip into your "user" folder: `pip install --user psycopg2`
+
+This will install `psycopg2` and other dependencies into `~/.local/`.  When coming back to the job server, you only need to re-setup python 2.7.6 (using the `module load python/2.7.6` command again. Note that in the setup scripts discussed below, the `module` command is already included, so you only need to run the script when logging back into the job server.
+
 ## Production versus Test database
 
 We provide a test database (`procdb_test`) and production (`procdb`) database. Please use the test database to try out new configurations or to get use to the system. This way if something goes wrong, we can simply destroy the test database and start over.  
