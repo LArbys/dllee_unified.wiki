@@ -90,14 +90,13 @@ Copy the files into this folder. Change the permission for both:
 
 Go into the pubs folder you created and run
 
-    > source setup_pubs.sh
+    > source setup_dlleepubs_procdb.sh
     Setting up PUBS for non-uboonepro account...
     No special setup done for the server [hidden]
 
 ### Test Database
 
-    > source config/setup.sh
-    > source config/dlleepubs_test_conf.sh
+    > source setup_dlleepubs_testdb.sh
     Setting up PUBS for non-uboonepro account...
     No special setup done for the server [hidden]
 
