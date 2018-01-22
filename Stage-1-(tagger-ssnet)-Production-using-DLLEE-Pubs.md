@@ -169,7 +169,9 @@ First, come up with a name for your dataset.  Past examples include:
 
 Then, run `define_project.py` with
 
-    > python define_project.py [datasetname]
+    > python define_project.py [datasetname] filename.txt
+
+If `filename.txt` was changed to something else, replace it above.
 
 ## Option 2: importing files into a dropbox
 
