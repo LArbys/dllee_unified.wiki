@@ -218,5 +218,6 @@ If you need to stop the daemon use
 
 When starting a new job, it is good to monitor the logs from time to time.  From the PUBs top directory, you can watch the log with
 
-     > tail -f log/proc_daemon.txt
+     > tail -f /cluster/tufts/wongjiradlab/larbys/publog/proc_daemon.txt
 
+     > tail -f /cluster/tufts/wongjiradlab/larbys/testpublog/proc_daemon.txt
