@@ -201,6 +201,7 @@ Go back to the top-level pubs directory.  From there, we can register the config
 
 Note that if you want to change a configuration parameter, edit your cfg file and then use the same command above to update the database.
 
+
 # Start the PUBS daemon
 
 The daemon will run the project commands at some interval (90 seconds is default).  To start it, run the PUBs top directory
