@@ -217,7 +217,7 @@ If you need to stop the daemon use
      > ./bin/daemon.sh stop
 
 or 
-     > ./bin/test_daemon.sh stop
+`     > ./bin/test_daemon.sh stop`
 
 When starting a new job, it is good to monitor the logs from time to time.  From the PUBs top directory, you can watch the log with
 
