@@ -208,9 +208,16 @@ The daemon will run the project commands at some interval (90 seconds is default
 
      > ./bin/daemon.sh start
 
+Or, to start the test daemon, run in the PUBs top directory
+
+     > ./bin/test_daemon.sh start
+
 If you need to stop the daemon use
 
      > ./bin/daemon.sh stop
+
+or 
+     > ./bin/test_daemon.sh stop
 
 When starting a new job, it is good to monitor the logs from time to time.  From the PUBs top directory, you can watch the log with
 
