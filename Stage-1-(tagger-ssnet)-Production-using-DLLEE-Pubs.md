@@ -216,7 +216,7 @@ If you need to stop the daemon use
 
      > ./bin/test_daemon.sh stop
 
-When starting a new job, it is good to monitor the logs from time to time.  From the PUBs top directory, you can watch the log with
+When starting a new job, it is good to monitor the logs from time to time.  From the PUBs top directory, you can watch the log for the production and test daemons, respectively, with
 
      > tail -f /cluster/tufts/wongjiradlab/larbys/publog/proc_daemon.txt
 
