@@ -210,7 +210,7 @@ The daemon will run the project commands at some interval (90 seconds is default
 
      > ./bin/test_daemon.sh start
 
-If you need to stop the daemon, similarly, use
+If you need to stop the daemon, similarly use
 
      > ./bin/daemon.sh stop
 
