@@ -1,6 +1,10 @@
 * WARNING: These are just notes right now, but official/vetted numbers *
 
+Values use Zarko's tool. Unsure if it properly accounts for file merger. Also, need to remove files that are unprocessed.
+
 ## BNB 5e19 Sample
+
+### prod_larcv_optfilter_bnb_v11_mcc8
 
 ```
 [ tmw@uboonebuild01 dlprod_test ]$ python /uboone/app/users/tmw/projects/dlprod_test/datainfo/getDataInfo.py -d prod_larcv_optfilter_bnb_v11_mcc8
@@ -8,8 +12,15 @@ Definition prod_larcv_optfilter_bnb_v11_mcc8 contains 3896 files
            EXT         Gate2        E1DCNT        tor860        tor875   E1DCNT_wcut   tor860_wcut   tor875_wcut
       11382444       5657517       5667423     2.313e+19      2.31e+19         89973     4.239e+17     4.233e+17
 ```
+### prod_larcv_optfilter_bnb_unblind_v11_mcc8
 
-Values use Zarko's tool. Unsure if it properly accounts for file merger. Also, need to remove files that are unprocessed.
+```
+[ tmw@uboonebuild01 dlprod_test ]$ python ../../projects/dlprod_test/datainfo/getDataInfo.py --file-list transfered_prod_larcv_optfilter_bnb_v11_unblind_mcc8.txt 
+Read 4063 lines from transfered_prod_larcv_optfilter_bnb_v11_unblind_mcc8.txt
+           EXT         Gate2        E1DCNT        tor860        tor875   E1DCNT_wcut   tor860_wcut   tor875_wcut
+       5728245      11262018      11266594     4.829e+19     4.823e+19      10764816     4.827e+19     4.822e+19
+```
+
 
 ## Run 1 EXTBNB
 
