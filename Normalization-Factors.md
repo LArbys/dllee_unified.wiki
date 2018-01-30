@@ -13,7 +13,8 @@ Values use Zarko's tool. Unsure if it properly accounts for file merger. Also, n
 ## Scaling MC histograms/total made from MCC8.4 Cocktail Sample to MCC8.6/MCC8.5 BNB 5e19 Sample
 
     S = [POT of BNB 5e19 sample]/[POT of cocktail sample]
-    S = [4.827e+19]/[To be calculated]
+    S = [4.827e+19]/[2.16e20]
+    S = 0.2234722
 
 
 # Transferred Samples
