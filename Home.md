@@ -21,7 +21,7 @@ A collection of software.
 * Try your hand at vertex selection with [InterTool](https://github.com/LArbys/dllee_unified/wiki/InterTool)
 * Get Information about the normalization factors for the data samples [here](https://github.com/LArbys/dllee_unified/wiki/Normalization-Factors)
 * Find out where the final/intermediate files are [here](https://github.com/LArbys/dllee_unified/wiki/Final-Intermediate-File-Locations).
-* Find out the stage of production processing [here](http://nudot.lns.mit.edu/taritree/dlleepubsummary.html).
+* Find out the status of production processing [here](http://nudot.lns.mit.edu/taritree/dlleepubsummary.html).
 
 ## DL LEE Pubs Status Page
 
