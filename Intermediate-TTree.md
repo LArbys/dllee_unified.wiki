@@ -2,7 +2,7 @@ The intermediate TTree file contains **one entry per reconstructed vertex**. If 
 
 ignore = ignore
 
-? = vic forget
+? = vic forgets
 
 0 = vic is writing it, check back soon! Or add me on skype @vicgenty
 
