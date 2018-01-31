@@ -2,20 +2,20 @@ The intermediate TTree file contains **one entry per reconstructed vertex**. If 
 
 | **Key** | **Value** |
 | ----------|---|
- | LL_dist | 0 |
- | LLe | 0 |
- | LLp | 0 |
- | L_ec_e | 0 |
- | L_ep_p0 | 0 |
- | L_ep_p1 | 0 |
- | L_pc_p | 0 |
- | anapid_eminus_score | 0 |
- | anapid_entry | 0 |
- | anapid_gamma_score | 0 |
- | anapid_inferred | 0 |
- | anapid_muon_score | 0 |
- | anapid_num_vertex | 0 |
- | anapid_pion_score | 0 |
+ | LL_dist | Nue v. Cosmic LL discriminator. Positive is more nue like. |
+ | LLe | Electron LL score. Positive is more electron like. |
+ | LLp | Proton LL score. Negative is more proton like. |
+ | L_ec_e | Electron v. Cosmic LL for electron type particle. |
+ | L_ep_p0 | ignore |
+ | L_ep_p1 | ignore |
+ | L_pc_p | Proton v. Cosmic LL for the proton type particle. |
+ | anapid_eminus_score | Electron MPID score |
+ | anapid_entry | ignore |
+ | anapid_gamma_score | Gamma MPID score |
+ | anapid_inferred | ignore |
+ | anapid_muon_score | Muon MPID score |
+ | anapid_num_vertex | ignore |
+ | anapid_pion_score | Pion MPID score |
  | anapid_plane | 0 |
  | anapid_proton_score | 0 |
  | anashr1_cluster_eff_U_v | 0 |
