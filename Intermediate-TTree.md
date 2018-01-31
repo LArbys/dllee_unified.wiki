@@ -16,39 +16,39 @@ The intermediate TTree file contains **one entry per reconstructed vertex**. If 
  | anapid_muon_score | Muon MPID score |
  | anapid_num_vertex | ignore |
  | anapid_pion_score | Pion MPID score |
- | anapid_plane | 0 |
- | anapid_proton_score | 0 |
- | anashr1_cluster_eff_U_v | 0 |
- | anashr1_cluster_eff_V_v | 0 |
- | anashr1_cluster_eff_Y_v | 0 |
- | anashr1_cluster_pur_U_v | 0 |
- | anashr1_cluster_pur_V_v | 0 |
- | anashr1_cluster_pur_Y_v | 0 |
- | anashr1_entry | 0 |
- | anashr1_mc_charge_U | 0 |
- | anashr1_mc_charge_V | 0 |
- | anashr1_mc_charge_Y | 0 |
- | anashr1_mc_containment | 0 |
- | anashr1_mc_dcosx | 0 |
- | anashr1_mc_dcosy | 0 |
- | anashr1_mc_dcosz | 0 |
- | anashr1_mc_dedx | 0 |
- | anashr1_mc_dqdx_U | 0 |
- | anashr1_mc_dqdx_V | 0 |
- | anashr1_mc_dqdx_Y | 0 |
- | anashr1_mc_energy | 0 |
- | anashr1_mc_length | 0 |
- | anashr1_mc_pdg_code | 0 |
- | anashr1_mc_reco_anglediff_v | 0 |
- | anashr1_mc_reco_dist_v | 0 |
- | anashr1_mc_wildlength | 0 |
- | anashr1_mc_x | 0 |
- | anashr1_mc_y | 0 |
- | anashr1_mc_z | 0 |
- | anashr1_mcinfoInteractionType | 0 |
- | anashr1_mcinfoMode | 0 |
- | anashr1_mcs_E | 0 |
- | anashr1_nshowers | 0 |
+ | anapid_plane | while plane was MPID inferred on |
+ | anapid_proton_score | Proton MPID score |
+ | anashr1_cluster_eff_U_v | ignore |
+ | anashr1_cluster_eff_V_v | ignore |
+ | anashr1_cluster_eff_Y_v | ignore |
+ | anashr1_cluster_pur_U_v | ignore |
+ | anashr1_cluster_pur_V_v | ignore |
+ | anashr1_cluster_pur_Y_v | ignore |
+ | anashr1_entry | ignore |
+ | anashr1_mc_charge_U | ? |
+ | anashr1_mc_charge_V | ? |
+ | anashr1_mc_charge_Y | ? |
+ | anashr1_mc_containment | MC containment |
+ | anashr1_mc_dcosx | MC shower direction X component|
+ | anashr1_mc_dcosy | MC shower direction Y component |
+ | anashr1_mc_dcosz | MC shower direction Z component |
+ | anashr1_mc_dedx | MC shower dEdx |
+ | anashr1_mc_dqdx_U | MC shower dQdX on U plane |
+ | anashr1_mc_dqdx_V | MC shower dQdX on V plane |
+ | anashr1_mc_dqdx_Y | MC shower dQdX on Y plane |
+ | anashr1_mc_energy | MC shower energy |
+ | anashr1_mc_length | MC shower length |
+ | anashr1_mc_pdg_code | MC shower PDG code |
+ | anashr1_mc_reco_anglediff_v | MC shower - Reco shower angle diff |
+ | anashr1_mc_reco_dist_v | MC shower - Reco shower length |
+ | anashr1_mc_wildlength | ? |
+ | anashr1_mc_x | MC shower start point X |
+ | anashr1_mc_y | MC shower start point Y |
+ | anashr1_mc_z | MC shower start point Z |
+ | anashr1_mcinfoInteractionType | MC neutrino interaction type |
+ | anashr1_mcinfoMode | MC neutrino mode |
+ | anashr1_mcs_E | MC neutrino energy? |
+ | anashr1_nshowers | Number of shower reconstructed |
  | anashr1_reco_dcosx_v | 0 |
  | anashr1_reco_dcosy_v | 0 |
  | anashr1_reco_dcosz_v | 0 |
