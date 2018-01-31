@@ -20,6 +20,7 @@ A collection of software.
 * Learn how to interpret the analysis output file [here](https://github.com/LArbys/dllee_unified/wiki/Final-File-Output-Format) 
 * Try your hand at vertex selection with [InterTool](https://github.com/LArbys/dllee_unified/wiki/InterTool)
 * Get Information about the normalization factors for the data samples [here](https://github.com/LArbys/dllee_unified/wiki/Normalization-Factors)
+* Find out where the final/intermediate files are [here](https://github.com/LArbys/dllee_unified/wiki/Final-Intermediate-File-Locations).
 
 ## DL LEE Pubs Status Page
 
