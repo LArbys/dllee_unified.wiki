@@ -1,5 +1,8 @@
 The intermediate TTree file contains **one entry per reconstructed vertex**. If no vertex exists in the event then an entry is stored with only MC variables filled out.
 
+ignore = ignore
+? = vic forget
+0 = vic is writing it, check back soon! Or add me on skype @vicgenty
 | **Key** | **Value** |
 | ----------|---|
  | LL_dist | Nue v. Cosmic LL discriminator. Positive is more nue like. |
