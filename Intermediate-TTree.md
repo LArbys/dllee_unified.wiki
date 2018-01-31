@@ -9,6 +9,10 @@ ignore = ignore
 
 | **Key** | **Value** |
 | ----------|---|
+ | run | Run |
+ | subrun | Subrun |
+ | event | Event |
+ | vtxid | Vertex ID |
  | LL_dist | Nue v. Cosmic LL discriminator. Positive is more nue like. |
  | LLe | Electron LL score. Positive is more electron like. |
  | LLp | Proton LL score. Negative is more proton like. |
@@ -163,8 +167,7 @@ ignore = ignore
  | anatrk2_vtx_x | 0 |
  | anatrk2_vtx_y | 0 |
  | anatrk2_vtx_z | 0 |
- | event | 0 |
- | index | 0 |
+ | index | ignore |
  | lepton_beam_angle | 0 |
  | lepton_planar_angle | 0 |
  | locv_angle_0_v | 0 |
@@ -208,14 +211,14 @@ ignore = ignore
  | locv_daughterLength3d_v | 0 |
  | locv_daughterLength_vv | 0 |
  | locv_daughterParentTrackid_v | 0 |
- | locv_daughterPdg_v | 0 |
- | locv_daughterPx_v | 0 |
- | locv_daughterPy_v | 0 |
- | locv_daughterPz_v | 0 |
+ | locv_daughterPdg_v | Neutrino daughter PDG codes |
+ | locv_daughterPx_v | Neutrino daughter momentum direction X |
+ | locv_daughterPy_v | Neutrino daughter momentum direction Y |
+ | locv_daughterPz_v | Neutrino daughter momentum direction Z |
  | locv_daughterTrackid_v | 0 |
- | locv_daughterX_v | 0 |
- | locv_daughterY_v | 0 |
- | locv_daughterZ_v | 0 |
+ | locv_daughterX_v | Neutrino daughter start point X |
+ | locv_daughterY_v | Neutrino daughter start point Y |
+ | locv_daughterZ_v | Neutrino daughter start point Z |
  | locv_dedx_diff | 0 |
  | locv_dedx_long_trackp | 0 |
  | locv_dedx_p0 | 0 |
@@ -574,26 +577,23 @@ ignore = ignore
  | proton_beam_angle | 0 |
  | proton_planar_angle | 0 |
  | proton_yplane_len | 0 |
- | reco_LL_electron_dEdx | 0 |
- | reco_LL_electron_energy | 0 |
- | reco_LL_electron_id | 0 |
- | reco_LL_electron_len | 0 |
- | reco_LL_electron_phi | 0 |
- | reco_LL_electron_theta | 0 |
- | reco_LL_proton_dEdx | 0 |
- | reco_LL_proton_energy | 0 |
- | reco_LL_proton_id | 0 |
- | reco_LL_proton_len | 0 |
- | reco_LL_proton_phi | 0 |
- | reco_LL_proton_theta | 0 |
- | reco_LL_total_energy | 0 |
- | reco_e_id | 0 |
- | reco_mc_shower_energy | 0 |
- | reco_mc_total_energy | 0 |
- | reco_mc_track_energy | 0 |
- | reco_p_id | 0 |
- | run | 0 |
- | subrun | 0 |
- | true_total_energy | 0 |
- | vtxid | 0 |
+ | reco_LL_electron_dEdx | Reconstructed electron dEdx |
+ | reco_LL_electron_energy | Reconstructed electron energy |
+ | reco_LL_electron_id | Reconstructed electron ID |
+ | reco_LL_electron_len | Reco. electron 3D length |
+ | reco_LL_electron_phi | Reco. electron Phi |
+ | reco_LL_electron_theta | Reco. electron Theta |
+ | reco_LL_proton_dEdx | Reco. proton dEdx |
+ | reco_LL_proton_energy | Reco. proton energy |
+ | reco_LL_proton_id | Reco. proton ID |
+ | reco_LL_proton_len | Reco. proton 3D length |
+ | reco_LL_proton_phi | Reco. proton Phi |
+ | reco_LL_proton_theta | Reco. proton Theta |
+ | reco_LL_total_energy | Reco. total energy |
+ | reco_e_id | ignore |
+ | reco_mc_shower_energy | Reconstructed energy of the particle matched to true shower |
+ | reco_mc_total_energy | Reconstructed total energy of the matched proton and electron |
+ | reco_mc_track_energy | Reconstructed track energy of the track matched to the proton |
+ | reco_p_id | ignore |
+ | true_total_energy | Sum of MC deposited energy for track and shower |
  | yplane_angle_p | 0 |
