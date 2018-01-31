@@ -49,17 +49,17 @@ The intermediate TTree file contains **one entry per reconstructed vertex**. If 
  | anashr1_mcinfoMode | MC neutrino mode |
  | anashr1_mcs_E | MC neutrino energy? |
  | anashr1_nshowers | Number of shower reconstructed |
- | anashr1_reco_dcosx_v | 0 |
- | anashr1_reco_dcosy_v | 0 |
- | anashr1_reco_dcosz_v | 0 |
- | anashr1_reco_dedx_U_v | 0 |
- | anashr1_reco_dedx_V_v | 0 |
- | anashr1_reco_dedx_Y_v | 0 |
- | anashr1_reco_dedx_v | 0 |
- | anashr1_reco_dqdx_U_v | 0 |
- | anashr1_reco_dqdx_V_v | 0 |
- | anashr1_reco_dqdx_Y_v | 0 |
- | anashr1_reco_dqdx_v | 0 |
+ | anashr1_reco_dcosx_v | Reconstructed X direction per shower |
+ | anashr1_reco_dcosy_v | Reconstructed Y direction per shower |
+ | anashr1_reco_dcosz_v | Reconstructed Z direction per shower |
+ | anashr1_reco_dedx_U_v | Reconstructed U dEdx per shower |
+ | anashr1_reco_dedx_V_v | Reconstructed V dEdx per shower |
+ | anashr1_reco_dedx_Y_v | Reconstructed Y dEdx per shower |
+ | anashr1_reco_dedx_v | Reconstructed dEdx per shower |
+ | anashr1_reco_dqdx_U_v | Reco U dQdx per shower |
+ | anashr1_reco_dqdx_V_v | Reco V dQdx per shower |
+ | anashr1_reco_dqdx_Y_v | Reco Y dQdx per shower |
+ | anashr1_reco_dqdx_v | Reco dQdx per shower |
  | anashr1_reco_energy_U_v | 0 |
  | anashr1_reco_energy_V_v | 0 |
  | anashr1_reco_energy_Y_v | 0 |
