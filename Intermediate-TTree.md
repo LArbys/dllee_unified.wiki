@@ -13,6 +13,8 @@ ignore = ignore
  | subrun | Subrun |
  | event | Event |
  | vtxid | Vertex ID |
+ | locv_scedr | Distance between MC and Reco vertex |
+ | locv_vtx_on_nu | Number of planes the vertex projects onto Nu pixels |
  | LL_dist | Nue v. Cosmic LL discriminator. Positive is more nue like. |
  | LLe | Electron LL score. Positive is more electron like. |
  | LLp | Proton LL score. Negative is more proton like. |
@@ -411,7 +413,6 @@ ignore = ignore
  | locv_rdqds_ratio_01 | 0 |
  | locv_rdqds_ratio_v | 0 |
  | locv_roid | 0 |
- | locv_scedr | 0 |
  | locv_scedx | 0 |
  | locv_scedy | 0 |
  | locv_scedz | 0 |
