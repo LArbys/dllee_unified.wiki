@@ -29,3 +29,6 @@ OUTPUT = str(sys.argv[7])
    4. Provide the output directory for the 3 images (one per plane) to be saved.
 
 ## Example
+
+
+https://www.nevis.columbia.edu/~vgenty/public/pixels.png
