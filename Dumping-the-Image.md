@@ -1,9 +1,9 @@
 How to dump the vertex...
 
 *  Login to a tufts account
-*  `python /cluster/kappa/90-days-archive/wongjiradlab/larbys/data/db/rse/dump_dl.py`
-
+*  Execute the image dump script
 ```
+python /cluster/kappa/90-days-archive/wongjiradlab/larbys/data/db/rse/dump_dl.py
 
 SAMPLE = str(sys.argv[1])
 http://nudot.lns.mit.edu/taritree/dlleepubsummary.html
@@ -18,3 +18,8 @@ VTXID  = int(sys.argv[6])
 
 OUTPUT = str(sys.argv[7])
 ```
+
+1. Provide the sample name. This corresponds to the samples on the dlleepubssummary page.
+2. Provide the image type to be output. 0 == RGB image, 1 == SSNet image
+3. Provide the run, subrun, event, and vertex ID numbers
+4. Provide the output directory for the 3 images (one per plane) to be saved.
