@@ -29,6 +29,19 @@ OUTPUT = str(sys.argv[7])
    4. Provide the output directory for the 3 images (one per plane) to be saved.
 
 ## Example
+Dumping a well reconstructed Nue event from the cocktail
 
+```python /cluster/kappa/90-days-archive/wongjiradlab/larbys/data/db/rse/dump_dl.py mcc8v4_cocktail_p00 1 1 461 23038 4 .```
 
-https://www.nevis.columbia.edu/~vgenty/public/pixels.png
+Returns to my current directory 3 images, one per plane. 
+
+```
+1_461_23038_10461_28_4_1_0_SSNET.png
+1_461_23038_10461_28_4_1_1_SSNET.png
+1_461_23038_10461_28_4_1_2_SSNET.png
+```
+
+The image is annotated below. Time tick increases from top to bottom (will fix...) and wire number increases from left to right.
+
+<img align="center" width="80%" height="80%" src="https://www.nevis.columbia.edu/~vgenty/public/pixels.png">
+
