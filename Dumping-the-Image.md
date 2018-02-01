@@ -19,7 +19,7 @@ VTXID  = int(sys.argv[6])
 OUTPUT = str(sys.argv[7])
 ```
 
-1. Provide the sample name. This corresponds to the samples on the dlleepubssummary page.
+1. Provide the sample name. This string **must** correspond to the samples on the dlleepubssummary page.
 2. Provide the image type to be output. 0 == RGB image, 1 == SSNet image
 3. Provide the run, subrun, event, and vertex ID numbers
 4. Provide the output directory for the 3 images (one per plane) to be saved.
