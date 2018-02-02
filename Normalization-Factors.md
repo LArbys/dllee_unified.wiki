@@ -97,3 +97,14 @@ Read 186 lines from cleaned.txt
         364173        764704        764945     3.337e+18     3.334e+18        728164     3.336e+18     3.333e+18
 
 ```
+
+### MCC8v6 EXTBNB
+
+```
+[ tmw@uboonebuild01 normfiles ]$ python ../datainfo/getDataInfo.py --file-list extbnb_failed.txt 
+Read 83 lines from extbnb_failed.txt
+           EXT         Gate2        E1DCNT        tor860        tor875   E1DCNT_wcut   tor860_wcut   tor875_wcut
+        781451         59811        128358     4.619e+16     4.618e+16             0             0             0
+Warning!! BNB data for some of the requested runs/subruns is not in the database.
+Runs missing BNB data (number of subruns missing the data): 8069 (8),8205 (8),8088 (10),8219 (6),8092 (13),8096 (9),8098 (8),8284 (16),8050 (7),8115 (10),8119 (10),8250 (9),8253 (7),8264 (15),8269 (28),8277 (12),8278 (3),8156 (8),8162 (8),8291 (80),8295 (17),8299 (16),8044 (8),8301 (20),8046 (8),8306 (37),8307 (43),8312 (41),8314 (3),
+```
