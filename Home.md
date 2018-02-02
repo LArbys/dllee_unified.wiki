@@ -22,6 +22,7 @@ A collection of software.
 * Get Information about the normalization factors for the data samples [here](https://github.com/LArbys/dllee_unified/wiki/Normalization-Factors)
 * Find out where the final/intermediate files are [here](https://github.com/LArbys/dllee_unified/wiki/Final-Intermediate-File-Locations).
 * Find out the status of production processing [here](http://nudot.lns.mit.edu/taritree/dlleepubsummary.html).
+* Dump out png of an event [here](https://github.com/LArbys/dllee_unified/wiki/Dumping-the-Image).
 
 ## DL LEE Pubs Status Page
 
