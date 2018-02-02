@@ -10,11 +10,23 @@ Values use Zarko's tool. Unsure if it properly accounts for file merger. Also, n
     S = (10764816)/(18341310)
     S = 0.586916
 
+accounting for processing failures
+
+    S = (10764816 - 728164 )/( 18341310 - 781451 )
+    S = 0.5715679152
+
 ## Scaling MC histograms/total made from MCC8.4 Cocktail Sample to MCC8.6/MCC8.5 BNB 5e19 Sample
 
     S = [POT of BNB 5e19 sample]/[POT of cocktail sample]
     S = [4.827e+19]/[2.1614250930319078e20]
     S = 0.22332488
+
+accounting for processing failures
+
+    S = (4.827e+19 - 3.336e+18 )/(2.1614250930319078e20)
+    S = 0.20789062
+
+
 
 
 # Transferred Samples
