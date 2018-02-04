@@ -22,7 +22,7 @@ Note, low stats calculations. Only using 47,000 entries.
 
 ## By Topology
 
-Toplogy definitions used below and for those in doc-db cited above almost certainly different in significant ways.
+Topology definitions used below and for those in doc-db cited above almost certainly different in significant ways.
 
 | Mode          | Events      | Definition  |
 | ------------- |-------------| ------------|
