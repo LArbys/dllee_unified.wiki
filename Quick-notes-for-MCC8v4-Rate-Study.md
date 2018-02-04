@@ -1,6 +1,6 @@
-Rates from MCC8v4 (scraped) ana tree
+# Rates from MCC8v4 (scraped) ana tree
 
-Using 17 cm FV in order to compare against [docdb-2876](https://microboone-docdb.fnal.gov/cgi-bin/private/RetrieveFile?docid=2876&filename=ubooneRates.pdf&version=3). 
+*Using 17 cm FV cut* in order to compare against [docdb-2876](https://microboone-docdb.fnal.gov/cgi-bin/private/RetrieveFile?docid=2876&filename=ubooneRates.pdf&version=3). 
 
 Scaled to 6.6E20. Using flux reweights.
 
@@ -8,6 +8,8 @@ Note, low stats calculations. Only using 47,000 entries.
 
     FV: nuvtx[2]>17.0 && nuvtx[2]<1036-17.0 && nuvtx[0]>17.0 && nuvtx[0]<256-17.0 && nuvtx[1]>-100 && nuvtx[1]<100
 
+
+## By interaction mode
 
 | Mode          | Events      | Definition  |
 | ------------- |-------------| ------------|
@@ -18,11 +20,11 @@ Note, low stats calculations. Only using 47,000 entries.
 | CC-DIS | 13474 | FV && ccnc==0 && nufluxpdg=14 && mode==2 |
 | CC-Coh | 589   | FV && ccnc==0 && nufluxpdg=14 && mode==3 |
 
-Topology
+## By Topology
 
 | Mode          | Events      | Definition  |
 | ------------- |-------------| ------------|
 | CC inclusive  | 152,410     | FV && ccnc==0 && nufluxpdg=14 |
-| CC 1mu+1p+0pi | 94288 | FV && nshowers==0 && npi0==0 && lepke>35.0 && nprotons60mev==1 && nchargedpi35mev==0 |
-| CC 1mu+1p+0pi (no MEC) | 70728 | FV && nshowers==0 && npi0==0 && lepke>35.0 && nprotons60mev==1 && nchargedpi35mev==0 && mode<10|
+| CC 1mu+1p+0pi | 94,288 | FV && nshowers==0 && npi0==0 && lepke>35.0 && nprotons60mev==1 && nchargedpi35mev==0 |
+| CC 1mu+1p+0pi (no MEC) | 70,728 | FV && nshowers==0 && npi0==0 && lepke>35.0 && nprotons60mev==1 && nchargedpi35mev==0 && mode<10|
 | CC 1mu+>1p+0pi | 29,551 | FV && nshowers==0 && npi0==0 && lepke>35.0 && nprotons60mev>1 && nchargedpi35mev==0 |
