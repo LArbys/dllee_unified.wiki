@@ -17,3 +17,11 @@ Note, low stats calculations. Only using 47,000 entries.
 | CC-RES | 39823 | FV && ccnc==0 && nufluxpdg=14 && mode==1 |
 | CC-DIS | 13474 | FV && ccnc==0 && nufluxpdg=14 && mode==2 |
 | CC-Coh | 589   | FV && ccnc==0 && nufluxpdg=14 && mode==3 |
+
+Topology
+
+| Mode          | Events      | Definition  |
+| ------------- |-------------| ------------|
+| CC inclusive  | 152,410     | FV && ccnc==0 && nufluxpdg=14 |
+| CC 1mu+1p+0pi | 94288 | FV && nshowers==0 && npi0==0 && lepke>35.0 && nprotons60mev==1 && nchargedpi35mev==0 |
+| CC 1mu+1p+0pi (no MEC) | 70728 | FV && nshowers==0 && npi0==0 && lepke>35.0 && nprotons60mev==1 && nchargedpi35mev==0 && mode<10|
