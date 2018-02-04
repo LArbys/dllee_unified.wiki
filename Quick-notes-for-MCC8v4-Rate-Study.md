@@ -25,3 +25,4 @@ Topology
 | CC inclusive  | 152,410     | FV && ccnc==0 && nufluxpdg=14 |
 | CC 1mu+1p+0pi | 94288 | FV && nshowers==0 && npi0==0 && lepke>35.0 && nprotons60mev==1 && nchargedpi35mev==0 |
 | CC 1mu+1p+0pi (no MEC) | 70728 | FV && nshowers==0 && npi0==0 && lepke>35.0 && nprotons60mev==1 && nchargedpi35mev==0 && mode<10|
+| CC 1mu+>1p+0pi | 29,551 | FV && nshowers==0 && npi0==0 && lepke>35.0 && nprotons60mev>1 && nchargedpi35mev==0 |
