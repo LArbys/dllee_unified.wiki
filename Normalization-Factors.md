@@ -29,7 +29,36 @@ accounting for processing failures
 
 # test4 Factors
 
-aaa
+```
+DATA_SCALE  = float(3751) # how many processed files
+DATA_SCALE /= float(4063) # how many bnb files
+
+print "DATA_SCALE = %0.2f"%(DATA_SCALE)
+
+E1DNCNT  = float(10764816) # wcuts...
+E1DNCNT_SCALE = E1DNCNT*DATA_SCALE
+
+DATA_POT = float(4.829e19)
+DATA_POT_SCALE = DATA_POT*DATA_SCALE
+
+print "DATA_POT_SCALE = %0.2fe19"%(DATA_POT_SCALE/float(1e19))
+
+EXT_SCALE  = float(2005) # number of files we have
+EXT_SCALE /= float(2410) # number of files from zarko
+
+EXT_POT_SCALE  = E1DNCNT_SCALE        # E1DNCNT for bnb scaled
+EXT_POT_SCALE /= (18341310*EXT_SCALE) # EXT for extbnb
+
+print "EXT_POT_SCALE = %0.2f"%(EXT_POT_SCALE)
+
+MC_POT_SCALE   = float(DATA_POT_SCALE) # what I want
+MC_POT_WANTED  = float(2.1614250930319078e20) # what I think the MC pot is
+MC_POT_WANTED /= float(154516.0)  # number of total events
+MC_POT_WANTED *= float(154240.0)  # number of total events I HAVE
+MC_POT_SCALE  /= MC_POT_WANTED
+
+print "MC_POT_SCALE  = %0.2f"%(MC_POT_SCALE)
+```
 
 # Transferred Samples
 
