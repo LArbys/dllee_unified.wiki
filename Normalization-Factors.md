@@ -62,8 +62,8 @@ print "MC_POT_SCALE  = %0.2f"%(MC_POT_SCALE)
 
 Note my `EXT_POT_SCALE` is higher than Taritree's by about 10 percent...
 ```
-DATA_SCALE = 0.92
-DATA_POT_SCALE = 4.46e19
+DATA_SCALE = 0.92         # not actually scaling, just want to know what fraction made it through production
+DATA_POT_SCALE = 4.46e19  # this is the POT we scale to
 EXT_POT_SCALE = 0.65
 MC_POT_SCALE  = 0.21
 ```
