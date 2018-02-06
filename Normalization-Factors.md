@@ -60,6 +60,14 @@ MC_POT_SCALE  /= MC_POT_WANTED
 print "MC_POT_SCALE  = %0.2f"%(MC_POT_SCALE)
 ```
 
+Note my `EXT_POT_SCALE` is higher than Taritree's by about 10 percent...
+```
+DATA_SCALE = 0.92
+DATA_POT_SCALE = 4.46e19
+EXT_POT_SCALE = 0.65
+MC_POT_SCALE  = 0.21
+```
+
 # Transferred Samples
 
 ## BNB 5e19 Sample
