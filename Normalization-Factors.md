@@ -67,6 +67,10 @@ DATA_POT_SCALE = 4.46e19  # this is the POT we scale to
 EXT_POT_SCALE = 0.65
 MC_POT_SCALE  = 0.21
 ```
+Do not forget to flux reweight the MC sample. The test4 folder contains the event weight for the cocktail sample:
+```
+mcc8v4_cocktail_flux_rw.root
+``
 
 # Transferred Samples
 
