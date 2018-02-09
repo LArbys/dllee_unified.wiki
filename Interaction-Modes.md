@@ -1,3 +1,4 @@
+```
 kUnknown                   =   0
 kCCQE                      =   1
 kNCQE                      =   2
@@ -94,3 +95,4 @@ mode[kNCCOH]  = "kNCCOH"
 mode[kCCCOH]  = "kCCCOH"
 mode[kNuElectronElastic]  = "kNuElectronElastic"
 mode[kInverseMuDecay]  = "kInverseMuDecay"
+```
