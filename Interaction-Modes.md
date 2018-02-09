@@ -1,3 +1,5 @@
+Add `1000` to get `inter_type`
+
 ```
 kUnknown                   =   0
 kCCQE                      =   1
