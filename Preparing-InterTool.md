@@ -29,5 +29,5 @@ OUTPUT        = str(sys.argv[5])
 
 Provide as input the sample name (as identified in the database), the runtag for the latest vertexing stage (test3), the runtag for the latest 3D reconstruction stage (test6), the CSV file containing a single run, subrun, and event *per line* and finally where you want the output to go.
 
-* Copy files to local area, then `hadd`
+* Copy files to local area, then `hadd` individually. I have not tested mixing files.
 
