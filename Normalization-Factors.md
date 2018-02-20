@@ -91,6 +91,15 @@ Read 4063 lines from transfered_prod_larcv_optfilter_bnb_v11_unblind_mcc8.txt
        5728245      11262018      11266594     4.829e+19     4.823e+19      10764816     4.827e+19     4.822e+19
 ```
 
+### prod_larcv_optfileter_bnb_unblind_v11_mcc8 (Successful MCC8v6 TEST5 Files Only)
+
+```
+[ tmw@uboonebuild01 normfiles ]$ python ../datainfo/getDataInfo.py -v 2 --file-list dblist_mcc8v6_bnb5e19_test5_onlyfiles.txt 
+Read 3750 lines from dblist_mcc8v6_bnb5e19_test5_onlyfiles.txt
+           EXT         Gate2        E1DCNT        tor860        tor875   E1DCNT_wcut   tor860_wcut   tor875_wcut
+       5253803      10396071      10400357     4.481e+19     4.476e+19       9903618     4.435e+19     4.429e+19
+```
+
 
 ## Run 1 EXTBNB (The MCC8v6 EXTBNB sample)
 
