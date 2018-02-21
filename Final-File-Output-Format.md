@@ -77,6 +77,8 @@ Ask Jarrett or Vic (numu or nue respectively)! There is a chance this variable e
 | scedr           | `float` | Distance between reco vertex and true vertex (SCE corrected) |
 | reco_selected   | `int` | Vertex is selected |
 | reco_vertex     | `float[3]`| Reconstructed vertex location |
+| reco_close      | `int` | Reco vertex is 5cm from MC |
+| reco_on_nu      | `int` | Reco vertex is on Neutrino pixels |
 
 ***NuMu Analysis***
 
@@ -143,10 +145,10 @@ Ask Jarrett or Vic (numu or nue respectively)! There is a chance this variable e
 | -------- | ----------| ---------------- |
 | pid_inferred | `int`   | Cluster exists on plane |
 | pid_plane    | `int`   | Plane used for inference |
-| eminus_score | `float` | Electron score |
-| gamma_score  | `float` | Photon score |
-| muon_score   | `float` | Muon score |
-| pion_score   | `float` | Pion score |
-| proton_score | `float` | Proton score |
+| eminus_score | `float[3]` | Electron score per plane |
+| gamma_score  | `float[3]` | Photon score per plane|
+| muon_score   | `float[3]` | Muon score per plane |
+| pion_score   | `float[3]` | Pion score per plane |
+| proton_score | `float[3]` | Proton score per plane|
 ***
 ***
