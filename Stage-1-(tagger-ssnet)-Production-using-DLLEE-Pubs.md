@@ -184,7 +184,7 @@ This option is for setting up a "drop" box where one deposits files and a DLLEE 
 ## Making the configuration file
 After setting up the dataset, we need to configure the projects that process the files.
 
-The easiest thing to do is to modify an existing project file. Configuration files are in `[pubs_folder]/dlleepubs/cfg/`.  We have provided templates for stage 1 files:
+The easiest thing to do is to modify an existing project file. Configuration files are in `[pubs_folder]/dlleepubs/cfg/template/`.  We have provided templates for stage 1 files:
 
 * `stage1_mc_template.cfg`: for MC files (i.e. expects there to be MC Truth information/images)
 * `stage1_data_template.cfg`: for data files (or MC files w/o truth information)
