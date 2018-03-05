@@ -112,7 +112,7 @@ Ask Jarrett or Vic (numu or nue respectively)! There is a chance this variable e
 |Proton_IonPerLen   |`float`| Proton ionization per length |
 |Proton_E           |`float`| Proton energy |
 
-* The numu selection cuts occur before a LL value is computed and requires a vertex to have been found by the track algorithm (VtxAlgo == 3), have precisely 2 tracks (NTracks == 2), and be inside the 10 cm fiducial volume (InFiducial == 1).
+* The numu selection cuts occur before a LL value is computed and requires a vertex to have been found by the track algorithm (VtxAlgo == 3), have precisely 2 tracks > 5cm (NTracks == 2 && N5cmTracks ==2), and be inside the 10 cm fiducial volume (InFiducial == 1).
 * Muon and proton are the longest and shortest tracks respectively.
 
 ***Nue Analysis***
