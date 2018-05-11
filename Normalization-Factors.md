@@ -105,6 +105,17 @@ Read 3750 lines from dblist_mcc8v6_bnb5e19_test5_onlyfiles.txt
 
 Note: only processed a partial sample. This is run data for only those files that have been transferred to Tufts.
 
+Totals calculated using `-v 2` flag.
+
+```
+[ tmw@uboonebuild01 normfiles ]$ ./getDataInfo.py  -v 2 --file-list transfered_prod_larcv_optfilter_extbnb_v11_mcc8.txt 
+Read 2410 lines from transfered_prod_larcv_optfilter_extbnb_v11_mcc8.txt
+           EXT         Gate2        E1DCNT        tor860        tor875   E1DCNT_wcut   tor860_wcut   tor875_wcut
+      18348954        585369       2273701     9.795e+17     9.794e+17        313507     8.524e+17     8.523e+17
+```
+
+Calculated using version 1.
+
 ```
 [ tmw@uboonebuild01 dlprod_test ]$ python /uboone/app/users/tmw/projects/dlprod_test/datainfo/getDataInfo.py --file-list transfered_prod_larcv_optfilter_extbnb_v11_mcc8.txt
 Read 2410 lines from transfered_prod_larcv_optfilter_extbnb_v11_mcc8.txt
