@@ -116,6 +116,17 @@ Runs missing BNB data (number of subruns missing the data): 8192 (34),8193 (20),
 
 # Source Reco Samples
 
+## RUN 1 NUMU-SELECTED/UNBLINDED FOR NEUTRINO 2018
+
+```
+Read 19006 lines from run1numu_processedlist.txt
+           EXT         Gate2        E1DCNT        tor860        tor875   E1DCNT_wcut   tor860_wcut   tor875_wcut
+      35548164      41688742      41849070     1.751e+20     1.749e+20      29964611      1.36e+20     1.358e+20
+Warning!! BNB data for some of the requested runs/subruns is not in the database.
+Runs missing BNB data (number of subruns missing the data): 5113 (1),
+Warning!! Beam trigger count and toroid intensity calculated using version 1 beam cuts. These were used for pre MCC8.4 on 5e19 sample. This should not be used on any data after June 2016, nor on any data processed with MCC8.4. Add -v2 for MCC8.4 or later.
+```
+
 ## Run 1 BNB
 
 ```
