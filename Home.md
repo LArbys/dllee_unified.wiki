@@ -31,7 +31,7 @@ A collection of software.
 
 * [Renew xrootd container certificates](https://github.com/LArbys/dllee_unified/wiki/Renewing-Certs-in-xrootd-container) 
 
-* [Setup SSNet Server/Proxy and GPU Workers] https://github.com/LArbys/dllee_unified/wiki/SSNet-Server-Intructions]
+* [Setup SSNet Server/Proxy and GPU Workers](https://github.com/LArbys/dllee_unified/wiki/SSNet-Server-Intructions)
 
 ***
 
