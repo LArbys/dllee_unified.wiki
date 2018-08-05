@@ -25,9 +25,11 @@ A collection of software.
 * Dump out png of an event [here](https://github.com/LArbys/dllee_unified/wiki/Dumping-the-Image).
 * Xfer files with xrootd to tufts [here](https://github.com/LArbys/singularity-xrootd)
 
-## DL LEE Pubs Status Page
+## Production/PUBS topics
 
-Go [here](http://nudot.lns.mit.edu/taritree/dlleepubsummary.html) for the status of DL LEE projects. Updated every minute.
+* [DL LEE Pubs Status Page](http://nudot.lns.mit.edu/taritree/dlleepubsummary.html) for the status of DL LEE projects. Updated every minute.
+
+* [Renew xrootd container certificates](https://github.com/LArbys/dllee_unified/wiki/Renewing-Certs-in-xrootd-container) 
 
 ***
 
