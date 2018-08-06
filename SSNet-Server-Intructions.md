@@ -73,6 +73,18 @@ To see which workers are running, you can use
 
 The workers with ID of 2,3,4 are running in the above example.
 
+You can also start workers on `pgpu01` and `pgpu02`.
+
+Launch these in a similar fashion above. First copy network description and weights file:
+
+    sbatch prep_pgpu01_workers.sh
+    sbatch prep_pgpu02_workers.sh
+
+Start the workers
+
+    sbatch submit_worker_pgpu01.sh
+    sbatch submit_worker_pgpu02.sh
+
 ### Meitner
 
 ### Davis (Michigan)
