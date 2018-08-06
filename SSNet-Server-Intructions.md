@@ -89,4 +89,52 @@ Start the workers
 
 ### Davis (Michigan)
 
+We can run 5 more workers on the Michigan machine
+
+Log into davis (ask someone for computer name and access).
+
+Clone the ssnetserver repo
+
+     git clone https://github.com/larbys/ssnetserver
+
+Copy network files to `/tmp` if they are not already there
+
+     cp /media/data/larbys/ssnet_model_files/segmentation_pixelwise_ikey_*.caffemodel /tmp/
+     cd [ssnetserver repo top directory]
+     cp dllee_ssnet2018.prototxt /tmp/
+
+You can run the workers by the following.
+
+First, go to your copy of the repo. 
+
+Go to the `container` directory and change `setup_caffelarbys_container.sh` and change
+
+```
+...
+export SSNETSERVER_BASEDIR=/home/taritree/working/ssnetserver
+...
+````
+To point to your repo directory.
+
+Next, go to the `grid` directory and edit `run_caffe1worker_davis.sh`. You'll have to change variables that point to personal directories and your username to fastx.
+
+```
+...
+SSS_BASEDIR=/home/taritree/working/ssnetserver
+WORKDIR=/home/taritree/working/ssnetserver/grid
+FASXT_USERNAME=xxxx
+...
+
+```
+
+Finally, go into the ssetsever container and start the jobs. You'll probably want to do this in a `screen` session.
+
+     screen
+     cd [ssnetserver repo top directory]
+     singularity shell /media/data/larbys/containers/singularity-ssnetserver-caffelarbys-cuda8.0.img
+     cd grid
+     source run_caffe1worker_davis.sh X
+
+The `X` in the last line is the worker ID for davis. This should be between 0-4, inclusive.
+
 ### Nevis
