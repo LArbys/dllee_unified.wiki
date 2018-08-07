@@ -131,7 +131,7 @@ Finally, go into the ssetsever container and start the jobs. You'll probably wan
 
      screen
      cd [ssnetserver repo top directory]
-     singularity shell /media/data/larbys/containers/singularity-ssnetserver-caffelarbys-cuda8.0.img
+     singularity shell --nv /media/data/larbys/containers/singularity-ssnetserver-caffelarbys-cuda8.0.img
      cd grid
      source run_caffe1worker_davis.sh X
 
