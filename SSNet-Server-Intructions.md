@@ -137,4 +137,8 @@ Finally, go into the ssetsever container and start the jobs. You'll probably wan
 
 The `X` in the last line is the worker ID for davis. This should be between 0-4, inclusive.
 
-### Nevis
+### Nevis Lee
+
+```
+singularity exec --nv -B /tmp:/tmp ~/containers/ssnetserver/singularity-ssnetserver-caffelarbys-cuda8.0.img bash -c "./run_caffe1worker_nevislee.sh 0"
+```
