@@ -49,17 +49,29 @@ The input arguments are as follows
 * Modifying the vertexing configuration is simple. The configuration block we care about is `LArbysImage`. Here we can change things like the ADC image producer, whether or not to mask thoroughgoing or stopping cosmic ray pixels. The `ImageClusterManager` block defines the specific modules located in `LArOpenCV` which will reconstruct the vertex based on the ADC, track, and shower images.
 
 * If you open up the analysis output file `vertexana.root` you will find a few TTrees.
- * `NuFilterTree`
-  * `selected1L1P` - topological check for exactly 1 lepton (>35 MeV) and 1 proton (>60 MeV) at truth level (no consistent cuts on neutral particles)
- * `MCTree`
-  * `energyInit` - true neutrino energy in MeV
-  * `energyDeposit` - un-validated parameter
- * `ShapeAnalysis` - superseded in the 1e1p analysis
- * `MatchAnalysis` - superseded in the 1e1p analysis
- * `SecondShowerAnalysis` - Only currently used in the 1mu1p analysis
- * `VertexTree`
-  * `tx`,`ty`,`tz` - true vertex position
-  * `scex`, `scey`, `scez` - true vertex position after space charge correction
-  * `x`,`y`,`z` - reconstructed vertex position
-  * `scedr` - distance between space charge corrected true vertex position and reco vertex position
+ 
+  * `NuFilterTree`
+
+    * `selected1L1P` - topological check for exactly 1 lepton (>35 MeV) and 1 proton (>60 MeV) at truth level (no consistent cuts on neutral particles)
+  * `MCTree`
+
+    * `energyInit` - true neutrino energy in MeV
+
+    * `energyDeposit` - un-validated parameter
+
+  * `ShapeAnalysis` - superseded in the 1e1p analysis
+
+  * `MatchAnalysis` - superseded in the 1e1p analysis
+
+  * `SecondShowerAnalysis` - Only currently used in the 1mu1p analysis
+
+  * `VertexTree`
+
+    * `tx`,`ty`,`tz` - true vertex position
+
+    * `scex`, `scey`, `scez` - true vertex position after space charge correction
+
+    * `x`,`y`,`z` - reconstructed vertex position
+
+    * `scedr` - distance between space charge corrected true vertex position and reco vertex position
 
