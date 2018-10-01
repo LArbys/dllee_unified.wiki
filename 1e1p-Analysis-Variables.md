@@ -1,5 +1,9 @@
-|  **Variable Name** | **Type/Value** | **Description** |  |
-|  :------: | :------: | :------: | ------ |
+### Various Nue Analysis Variables
+
+Description and notes for variables described at the 1e1p tutorial workshop the week of 9/23/2018
+
+|  **Variable Name** | **Type/Value** | **Description** |  **Notes** |
+|  :------ | :------ | :------ |:------ |
 |  locv_energyInit | float | True neutrino energy |  |
 |  locv_parentX | float | True neutrion X position |  |
 |  locv_parentY | float | True neutrion Y position |  |
