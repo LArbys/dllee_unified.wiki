@@ -1,5 +1,5 @@
 ### How to setup the `dllee_unified` software
-Go into the container we used for the 9/23/2018 tutorial
+Go into a container (this one we used for the 9/23/2018 tutorial)
 
 `singularity shell singularity-dllee-unified-09242018_test20.img`
 
