@@ -1,3 +1,8 @@
+### How can I learn what is possible with this software package?
+There is a tutorial for LArCV & LArOpenCV located on the MicroBooNE GPVM machines
+
+`/uboone/data/users/vgenty/movies/DL_Tutorial_08162017`
+
 ### How to setup the `dllee_unified` software
 Go into a container (this one we used for the 9/23/2018 tutorial)
 
