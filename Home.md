@@ -14,13 +14,17 @@ A collection of software.
 * [LArLiteCV](https://github.com/LArbys/larlitecv)
    * [LLCVProcessor](https://github.com/LArbys/LLCVProcessor)
 
+
+## How can I learn?
+There is a tutorial for LArCV & LArOpenCV located on the MicroBooNE GPVM machines
+
+`/uboone/data/users/vgenty/movies/DL_Tutorial_08162017`
+
+
 ## How can I do it?
 * Setup the DLLEE-Pubs "stage1" production (tagger+ssnet) for some set of files [here](https://github.com/LArbys/dllee_unified/wiki/Stage-1-(tagger-ssnet)-Production-using-DLLEE-Pubs)
 * Learn how to run downstream production [here](https://github.com/LArbys/dllee_unified/wiki/Downstream-Production)
 * Learn how to interpret the analysis output file [here](https://github.com/LArbys/dllee_unified/wiki/Final-File-Output-Format) 
-* Try your hand at vertex selection with [InterTool](https://github.com/LArbys/dllee_unified/wiki/InterTool)
-* Get Information about the normalization factors for the data samples [here](https://github.com/LArbys/dllee_unified/wiki/Normalization-Factors)
-* Find out where the final/intermediate files are [here](https://github.com/LArbys/dllee_unified/wiki/Final-Intermediate-File-Locations).
 * Find out the status of production processing [here](http://nudot.lns.mit.edu/taritree/dlleepubsummary.html).
 * Dump out png of an event [here](https://github.com/LArbys/dllee_unified/wiki/Dumping-the-Image).
 * Xfer files with xrootd to tufts [here](https://github.com/LArbys/singularity-xrootd)
