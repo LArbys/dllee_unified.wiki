@@ -14,20 +14,30 @@ and save it to disk
 * Execute the data extractor
 
 ```
-python /cluster/kappa/90-days-archive/wongjiradlab/larbys/data/db/rse/extract_dl.py 
+python /cluster/kappa/90-days-archive/wongjiradlab/larbys/data/db/rse/extract_dl_new.py 
 
 -----------------------
-| DL DATA EXTRACTOR   |
+| DL Event EXTRACTOR  |
 -----------------------
 
-SAMPLE        = str(sys.argv[1]) -- https://goo.gl/56E69r
-VERTEX_RUNTAG = str(sys.argv[2])
-STP_LL_RUNTAG = str(sys.argv[3])
-RSE_CSV       = str(sys.argv[4])
-OUTPUT        = str(sys.argv[5])
+RSE_CSV = str(sys.argv[1])
+SAMPLE  = str(sys.argv[2])
+PREFIX  = str(sys.argv[3])
+STAGE   = str(sys.argv[4])
+VERSION = str(sys.argv[5])
+OUTPUT  = str(sys.argv[6])
 ```
 
-Provide as input the sample name (as identified in the database), the runtag for the latest vertexing stage (test3), the runtag for the latest 3D reconstruction stage (test6), the CSV file containing a single run, subrun, and event *per line* and finally where you want the output to go.
+Provide as input the 
 
-* Copy files to local area, then `hadd` individually. I have not tested mixing files.
+1. The text file with the requested run,subrun,event separated by new line
+2. Sample name, as identified in the database, (see the dlleepubs production page
+3. The prefix for where the data you want is for example: 
+4. Stage number. Give either 1 or 2.
+5. if STAGE = 2 (stage2 directory) specify which version of production you want. For example "test20", "test20_likelihood_aa", "test20_tracker_a", or "test20_nueid_a"
+6. Output directory
+
+* This script will execute a gang of 50 interactive job submissions to speed things up
+
+* Copy files to local area, then `hadd` individually.
 
