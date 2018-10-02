@@ -278,6 +278,23 @@ def select_one(df):
 
 ### Likelihood based 1e1p analysis
 * We played around with the likelihood analysis during the workshop and it was based on (this)[https://microboone-docdb.fnal.gov/cgi-bin/private/RetrieveFile?docid=18046] talk.
+* Comparing the ratio of two bayes factors -- it’s like a likelihood analysis
+ 
+  * S - probability signal given observation
+  * B - probability background given observation
+
+* What is the conditional probability that I see S or B, the “ratio” is the likelihood
+* Go into the container to the $LARCV_BASEDIR
+
+  * `/usr/local/share/dllee_unified/LArCV/app/LArOpenCVHandle/ana/likelihood/nue`
+  * [https://www.nevis.columbia.edu/~vgenty/public/revised_LLem_pdfs.root](https://www.nevis.columbia.edu/~vgenty/public/revised_LLem_pdfs.root)
+  * [https://www.nevis.columbia.edu/~vgenty/public/revised_LLem_pdfs.root](https://www.nevis.columbia.edu/~vgenty/public/revised_LLem_pdfs.root)
+
+* interactionType
+
+  * (https://github.com/larlight/larlite/blob/dlreco/core/Base/MCConstants.h)[https://github.com/larlight/larlite/blob/dlreco/core/Base/MCConstants.h]
+
+  
 
 
 
