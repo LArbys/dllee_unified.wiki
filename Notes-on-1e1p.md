@@ -91,3 +91,56 @@ The input arguments are as follows
 * Make a temporary folder for the output `png` files.
 * Execute either of the two scripts described above
 * You will see three images produced with the reconstructed vertex denoted by a yellow star. You should also see the colored outline for each reconstructed cluster. 
+
+### How to edit the vertexing code (where is it's home?)
+* The LArCV module which executes the vertex reconstruction code is called `LArbysImage` and is located in the `$LARCV_BASEDIR/app/LArOpenCVHandle` directory. This LArCV module does not execute the vertex finding code but rather prepares the image for the vertex finding algorithms. The image is translated from 4 bytes floating point `larcv::Image2D` format to 1 bytes unsigned integer `cv::Mat` format. 
+* The vertexing core algorithms are in the `LArOpenCV` framework located [here](https://github.com/NevisUB/LArOpenCV/tree/fmwk_update). The algorithms of interest are detailed in the instructional video located on the MicroBooNE GPVMs. If you just want the details now, the following codes reconstruct the vertex from track-track or track-shower seeds
+  
+   * [Shower vertex finding](https://github.com/NevisUB/LArOpenCV/blob/fmwk_update/LArOpenCV/ImageCluster/AlgoModule/ShowerVertexScan.cxx)
+   * [Track vertex finding](https://github.com/NevisUB/LArOpenCV/blob/fmwk_update/LArOpenCV/ImageCluster/AlgoModule/TrackVertexScan.cxx)
+   * [Vertex scan 3D](https://github.com/NevisUB/LArOpenCV/blob/fmwk_update/LArOpenCV/ImageCluster/AlgoClass/VertexScan3D.cxx)
+
+* You can find the full list of module executed by the vertex finding code in one of the production configuration files. Take a look at the `ImageClusterManager` configuration block.
+
+### Converting the PKL file to a ROOT file
+* You can convert the pickle file into a ROOT file using a tool located in the ana directory of LArOpenCVHandle. Head to `$LARCV_BASEDIR/app/LArOpenCVHandle/ana/intermediate_file` and execute the `intermediate_file.py` script. The input arguments are the pickle file, a number (in DL production this represents the the `jobid`), and the output directory where you want the root file to be written to. The output files is called `intermediate_file_[NUM].root`
+
+### Location of 1e1p analysis code
+* The 1e1p reconstruction and analysis code is located inside the LLCVProcessor event analysis framework `$LARLITECV_BASEDIR/app/LLCVProcessor`
+* The location of the 1e1p code is in the `InterTool` directory at `InterTool/Sel/NueID`. The function which executes the reconstruction and analysis is called `Select()`.
+* The analysis TTree branch variables, variables for cut & likelihood based selections, are described at a wiki page [here](https://github.com/LArbys/dllee_unified/wiki/SelNueID-Branch-Variables)
+
+### What is this cosmic ray tagging algorithm?
+* The cosmic ray tagging algorithm, called `CosmicTag` attempts to follow lines starting at the image boundary. The header and source code for this algorithm are located in the `$LARLITECV_BASEDIR/app/LLCVProcessor/InterTool/Sel/NueID` folder.
+* You can play around with the cosmic ray tagging algorithm using your own image by navigating to the `unit` directory. Inside you can execute the standalone cosmic ray tagging algorithm on an arbitrary input image and with an arbitrary dead wire configuration
+
+### Executing the 1e1p analysis outside DL production
+* Head over to the `$LARLITECV_BASEDIR/app/LLCVProcessor/InterTool/Sel/NueID/mac` directory and find the desired script given your set of input files. If you ssnet, tagger, and supera file are 3 separate files please use the `inter_ana_nue_server.py` script. If those 3 files are combined please use the `inter_ana_nue.py` script.
+* You will need a configuration file to specify the run time parameters for the algorithm. The configuration files are located in the Production_Config repository located (here)[https://github.com/LArbys/Production_Config]. In particular if you are reconstructing MC events you should use (this)[https://github.com/LArbys/Production_Config/blob/master/cfg/nueid/inter_nue_mc.cfg] config. If you are reconstructing data events (no `image2d_segment_tree`)  use (this)[https://github.com/LArbys/Production_Config/blob/master/cfg/nueid/inter_nue_data.cfg] config.
+* Executing the script requires a few inputs files. You will need the supera, tagger, ssnet, pgraph, and reco2d files.
+* The script will produce three output files
+
+   * `nueid_ana.root`: A flat TTree of analysis variables for 1e1p selection
+   * `nueid_lcv_out.root` : A file containing larcv data products for the reconstructed particles, and the cosmic tagged image
+   * `nueid_ll_out.root` : A file containing the larlite data products for the reconstruction showers and tracks. In this code we store a `larlite::track` object for each reconstructed cluster. The track holds the dQdx information and is used for flash matching
+
+* There are a couple arguments at the end to note. You must specify whether the sample is MC or not. You must always provide a `NUM` which goes into the output file names
+* If you open the script you will see an important function named `SetDebug(bool)` being called. When a true value is passed to this function an image is produced in the `cpng` directory. In this image you can see the reconstructed vertex location at the center of the image, the tagged cosmic rays, and the particle clusters
+* If you open up the image you will see something like this:
+
+![aho](https://www.nevis.columbia.edu/~vgenty/public/plane_img_7146_64_3219_0_0.png)
+
+* This is a analysis 1e1p image. You see a variety of shapes and colors ontop on a black background.
+   
+  * Down is in the positive Z direction
+  * Left to right is the positive X direction
+  * The green line represents tagged cosmic rays, these are done per plane independently and does not use any 3D information
+  * The vertex is always at the center of the image - that is what InterTool is meant to do, put the vertex at the center
+  * There are two cyan colored lines coming out of the vertex, these are two optimized particle directions which best represent the project particle trajectory. These two cyan lines are used to match across planes.
+ 
+    * To match across planes we use the IoU metric. It is essentially looking for time overlay between two objects  on different planes and maximizing the overlap.
+
+  * There are two yellow triangles bounding the cyan lines. These triangles are used to create some analysis parameters such as getting the 2D width and length
+  * There is also two red polygons on the image, these are the convex hulls for the reconstructed 2D objects. The convex hull is a minimally bounding polygon which is used to measure the defect locations and gives a sense of the overall shape of the cluster and can help us determine whether or not an object is shower like or not
+  * There are two straight lines you can see (orange) on the image. These are created to estimate the 3D dQ/dx of the particle. We estimate the 3D direction using a code borrowed from shower reco, then we create a straight 3D line, project it onto the plane and then measure the dQ/dx along the line.
+
