@@ -143,4 +143,5 @@ The input arguments are as follows
   * There are two yellow triangles bounding the cyan lines. These triangles are used to create some analysis parameters such as getting the 2D width and length
   * There is also two red polygons on the image, these are the convex hulls for the reconstructed 2D objects. The convex hull is a minimally bounding polygon which is used to measure the defect locations and gives a sense of the overall shape of the cluster and can help us determine whether or not an object is shower like or not
   * There are two straight lines you can see (orange) on the image. These are created to estimate the 3D dQ/dx of the particle. We estimate the 3D direction using a code borrowed from shower reco, then we create a straight 3D line, project it onto the plane and then measure the dQ/dx along the line.
+  * The darker blue triangles are pointed in the 2D direction of the particle cluster and is set as a fixed 60 pixels (18 centimeters) distance from the end of the cyan cluster. This number we will tune at some point but gives us some handle for knowing if there is detached charge.
 
