@@ -225,6 +225,17 @@ loadnevis() { source /usr/nevis/adm/nevis-init.sh; module load root/06.08.06; mo
   * `df.apply(functions,args=(arg1,),axis=1)` apply a function (bullet point above) for each row in pandas data frame
   * Combining two data frames on an index is easy: df2 = d0.join(df1)
   * Appending two data frames is easier df2 = d0.append(df1,ignore_index=True)
-* We
+
+* We also use the python `matplotlib` library frequently inside the notebook
+
+### Cut based 1e1p analysis
+* At the workshop we played with some analysis file from the `test19` version of production. This was already copied for you to a directory on hopper: `/data/vgenty/dl/test19/likelihood_aa`.
+* The cut based analysis is detailed at the following MicroBooNE docdb entry: [docid=17497](https://microboone-docdb.fnal.gov/cgi-bin/private/RetrieveFile?docid=17497)
+* If you head over the the `LArOpenCVHandle/ana/likelihood/nue` directory you will find the nue selection script for the cut based analysis. You will also find the list of nominal cuts applied to the in the `txt` directory. In fact this text file lies in the Production_Config repository and can be configured at production runtime. The `nominal_cuts.txt` file is located (here)[https://github.com/LArbys/Production_Config/blob/master/cfg/postcuts/nominal_cuts.txt].
+
+  * The first row of cuts: `(c01==1 & c02==1 & c34==1 & c36==1 & c37==1)` are for cosmic ray rejection
+
+* You can refer to the 1e1p Analysis variables wiki page to see what all the variables are. Pay particular attention to the variables which start with "c" as these are the cut booleans. If you want the details have a look in `$LARCV_BASEDIR/app/LArOpenCVHandle/ana/likelihood/nue/lib/cuts.py`
+
 
    
