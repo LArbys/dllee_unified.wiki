@@ -145,3 +145,33 @@ The input arguments are as follows
   * There are two straight lines you can see (orange) on the image. These are created to estimate the 3D dQ/dx of the particle. We estimate the 3D direction using a code borrowed from shower reco, then we create a straight 3D line, project it onto the plane and then measure the dQ/dx along the line.
   * The darker blue triangles are pointed in the 2D direction of the particle cluster and is set as a fixed 60 pixels (18 centimeters) distance from the end of the cyan cluster. This number we will tune at some point but gives us some handle for knowing if there is detached charge.
 
+
+### Running the LArLite based shower reco code
+* You may want to run the larlite based shower reconstruction in standalone mode outside the DL production.
+* The script is located in the `LLCVProcessor/DLHandshake/mac` directory.
+
+  * Some scripts are un-related
+  
+    * `run_MCDump.py` - dumps the `EventMCINFO_DL` tree
+    * `run_PMTPrecuts.py` - makes an analysis PMT precuts code
+    * `run_TaggerDump.py` - analyzes the `larlite::event_userinfo` produced by the cosmic ray tagger
+
+  * The main script is is `reco_recluster_shower.py` and required the following inputs
+  
+    * `PGRAPH_FILE` : the output of the 1e1p code, a file like `nueid_lcv_out.root` file
+    * `HIT_FILE` : The file containing the `larlite::hit` data product. Recall the shower reconstruction is based on reconstructed hits.
+    * `MCINFO_FILE` : not necessary, can provide the word "INVALID"
+    * `OUTPUT_DIR` : the output directory location
+    * `REQPDG` : not needed, provide any integer
+    * `RECLUSTER` : 0 to not recluster, 1 to run reclustering
+    * `IS_MC` : 0 if it's data, 1 if it's MC
+    * `CONFIG` : config files from taken from the `Production_Config` repo
+* Executing the script `python $LARLITECV_BASEDIR/app/LLCVProcessor/DLHandshake/mac/reco_recluster_shower.py`. The config file for the shower reco code is located (here)[https://github.com/LArbys/Production_Config/blob/master/cfg/shower/config_nueid.cfg]
+   
+    * This produces the larlite shower data product in a TTree called `shower_dl_tree`
+    * You can view this file with `evd.py` event display
+
+### Running the Flash Match after the 1e1p analysis
+
+* The flash match code is run using reconstructed tracks from the 1e1p analysis as input to form a shape only chi2 between hypothesis and reconstructed flash
+   
