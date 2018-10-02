@@ -80,3 +80,14 @@ The input arguments are as follows
 
     * `scedr` - distance between space charge corrected true vertex position and reco vertex position
 
+### Dumping the image on your local machine
+
+* Navigate to `$LARCV_BASEDIR/app/LArOpenCVHandle/ana/dump_img/local/` and locate two python scripts
+
+  * Use `dump_ssnet.py` to dump the reconstructed vertex location on top of the "SSNet image". The SSNet image is an image which pixels labelled as either track (yellow) or shower (cyan).
+
+  * Use `dump_img.py` to dump the reconstructed vertex location on top of the ADC image with `cmap='jet'`.
+
+* Make a temporary folder for the output `png` files.
+* Execute either of the two scripts described above
+* You will see three images produced with the reconstructed vertex denoted by a yellow star. You should also see the colored outline for each reconstructed cluster. 
