@@ -205,7 +205,8 @@ The input arguments are as follows
 ### Using the hopper machine
 * Using the hopper machine is nice because of abundance of RAM and CPU cores. To use hopper effectively for the DL analysis you will need some python packages which are not preinstalled. You can place the following bash function into your bashrc to load the analysis environment. It's controlled by vic, but you all know the password.
 
-  * ```
+  * 
+```
 loadnevis() { source /usr/nevis/adm/nevis-init.sh; module load root/06.08.06; module load opencv/3.1.0; source /data/vgenty/sw/virtualenv/venv/bin/activate; }
 ```
 
@@ -215,6 +216,15 @@ loadnevis() { source /usr/nevis/adm/nevis-init.sh; module load root/06.08.06; mo
 
 
 ### Playing with the 1e1p pickle file
-* aho
+* The 1e1p pickle file is called either `nue_selected_df.pkl` or `nue_ll_df.pkl` depending on whether you want to study the cut of likelihood based selections. You can find a list of available variables located (here)[https://github.com/LArbys/dllee_unified/wiki/1e1p-Analysis-Variables]
+* This analysis is entirely done in the python library called pandas. Here are a few short cuts to get started
+
+  * `df.query("cut_value")` to return a dataframe satisfying the cut value
+  * `df.groupby(RSE).head(1)` to take the first vertex per event. RSE=['run','subrun','event']. Usually used to study the event wise efficiency
+  * `def function(row,arg1): return 0.0`
+  * `df.apply(functions,args=(arg1,),axis=1)` apply a function (bullet point above) for each row in pandas data frame
+  * Combining two data frames on an index is easy: df2 = d0.join(df1)
+  * Appending two data frames is easier df2 = d0.append(df1,ignore_index=True)
+* We
 
    
