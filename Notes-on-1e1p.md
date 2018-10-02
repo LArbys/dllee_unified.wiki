@@ -174,4 +174,47 @@ The input arguments are as follows
 ### Running the Flash Match after the 1e1p analysis
 
 * The flash match code is run using reconstructed tracks from the 1e1p analysis as input to form a shape only chi2 between hypothesis and reconstructed flash
+* The script is located here `$LARLITECV_BASEDIR/app/LLCVProcessor/InterTool/Sel/FlashMatch/mac` and is called `inter_ana_nue_flash.py` and requires the following arguments
+
+   * `SUPERA_FILE` : file which contains the ADC `larcv::Image2D` data product
+   * `PGRAPH_FILE` : The `vertexout.root` from the vertexing stage
+   * `TRK_FILE` : The `nueid_ll_out.root` file which contains the larlite track data product for each reconstructed particle. The larlite tack particle contains the dQdx information
+   * `FLASH_FILE` : The file containing the reconstructed flashes
+   * `CONFIG` : From the Production_Config github repository under the folder labelled `flash`
+   * `NUM` : A number to go into the output file name
+   * `IS_MC` : either 0 or 1 it does not matter
+   * `OUT_DIR` : The output directory for the analysis files
+* The config we are using for MC is called `inter_nue_flash_mc.cfg`
+
+### 1e1p analysis variables for nue selection
+* The SelNueID TTree is located in `nueid_ana.root` file
+* You can find the list located on this wiki (here)[https://github.com/LArbys/dllee_unified/wiki/SelNueID-Branch-Variables]
+
+### Connecting to Tufts and Production Data Location
+* `ssh [tufts_user_name]@[login|fastx-dev.cluster].tufts.edu`
+* The shared space on Tufts is located here: `/cluster/kappa/90-days-archive/wongjiradlab`
+
+   * Outside the container you need to use /cluster/kappa/90-days-archive/wongjiradlab`
+   * Inside the container you need to use /cluster/kappa/wongjiradlab`
+
+* The data lives in `/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/db`
+ 
+   * For each sample, there is a corresponding directory. For example, the current nue signal sample is `mcc8v7_nue_signal_overlay`. Within those directories, there are `stage1`, and `stage2` directories. `stage1` contains the supera, tagger, opreco, reco2d, ssnet, and mcinfo files. `stage2` contains any file produced by the vertexing algorithm and beyond.
+   * If you look in the `stage21 folder, each production release has a label called `testXX` there `XX` is the major version number. It's called `test` because no one told Vic what to do in the beginning. The bare `testXX` directory contains the output of the vertexing code. You will also see `testXX_tracker_A`, `testXX_nueid_B`, and `testXX_likelihood_ABC` which are the 3D tracker output, the 1e1p reconstruction, and the combined cut and likelihood based selections output.
+
+### Using the hopper machine
+* Using the hopper machine is nice because of abundance of RAM and CPU cores. To use hopper effectively for the DL analysis you will need some python packages which are not preinstalled. You can place the following bash function into your bashrc to load the analysis environment. It's controlled by vic, but you all know the password.
+
+  * ```
+loadnevis() { source /usr/nevis/adm/nevis-init.sh; module load root/06.08.06; module load opencv/3.1.0; source /data/vgenty/sw/virtualenv/venv/bin/activate; }
+```
+
+* You can go into a juypter shell by executing the following command `juypter notebook --no-browser`. 
+* If you are on the Nevis labs internal network you can forward the port on hopper to your local machine by executing the following ssh command on your local machine: `ssh -N -f -L localhost:[port]:localhost:[port] [username]@hopper.nevis.columbia.edu`. It's a bit more annoying if you are offsite, but it can still be done using double hop trickery through houston: `ssh -L [port]:localhost:[port] [user]@houston.nevis.columbia.edu ssh -L [port]:localhost:[port] -N [user]@hopper.nevis.columbia.edu`
+* You can then follow your own personal link given to you by juypter to open up the notebook environment.
+
+
+### Playing with the 1e1p pickle file
+* aho
+
    
