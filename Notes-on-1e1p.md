@@ -237,5 +237,49 @@ loadnevis() { source /usr/nevis/adm/nevis-init.sh; module load root/06.08.06; mo
 
 * You can refer to the 1e1p Analysis variables wiki page to see what all the variables are. Pay particular attention to the variables which start with "c" as these are the cut booleans. If you want the details have a look in `$LARCV_BASEDIR/app/LArOpenCVHandle/ana/likelihood/nue/lib/cuts.py`
 
+### Dumping data from DL Production
+* Head to the fastx-dev machine at Tufts, then to the following directory `/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/db/rse`
+* Make a new folder and call it anything
+
+  * Inside the newly created folder make a text file with run/subrun/event comma separated with a new line denoting individual events
+  * Make an output directory
+  * Call `../extract_dl_new.py` with `python`. The first input is the text file containing the run/subrun/event.
+  * You will also have to know the prefix of the file name you want to pull out and which particular stage they are produced in. Some examples are `supera` (1), `taggeroutv2-larcv` (1), `ssnetserveroutv2-larcv` (1),  `vertexout` (2), `reco2d` (1). Copy the data off to somewhere else to continue analysis. You can combine files together using `llhadd` (or `hadd`...)
+
+### Making the stacked plot
+* It was an interactive tutorial which required the `fluxrw`, `mc_information`, and `pot_scrape` files and a few more.
+* Applying the good runs list is crucial to having decent Data/MC agreement
+
+  * Take a look at this doc db post: [docid=13933](https://microboone-docdb.fnal.gov/cgi-bin/private/ShowDocument?docid=13933)
+  * We simply loaded it up in pandas: `good_runs_df = pd.read_csv("goodruns_intersec_all_runs.txt")
+
+* We also needed the PMT precuts for each data sample
+* The example ipython notebook is located (here)[https://www.nevis.columbia.edu/~vgenty/public/stacked_example.ipynb]
+* Selecting the "best vertex per event" in the cut based analysis
+```
+def select_one(df):
+    flash_index = df.sort_values(['flash_chi2'],ascending=True).groupby(RSE).head(1).index
+    return df.loc[flash_index]
+```
+
+### Using Zarko's tool
+* This script allows you to calculate the POT for our data samples. For the BNB trigger sample, and EXT-BNB sample. With this script we learn how to normalize a (data) cosmic only sample. It only works on data samples. Do not use on MC. Normalization factors for the stacked plot. 
+   
+   * Setup uboonecode
+   * Go to `/uboone/app/users/zarko`
+   * `python getDataInfo.py -v2 --run-subrun-list [csv_txt_file]`
+   * Docdb 15204 -- page 1 & 2 use either samdef or text file. The paragraph on page 2 goes into detail on how to normalize samples
+   
+     * EXT - number of hardware triggers
+     * Tor860_wcut --  number of POT corresponding to text file for 
+     * If it’s EXT-BNB (data…) that gives you the number of triggers
+     * For bnb sample there are two numbers -- EXT and tor860_wcut
+     * E1DNCT_wcut / EXT -- to normalize ext-bnb to 5e19
+
+### Likelihood based 1e1p analysis
+* We played around with the likelihood analysis during the workshop and it was based on (this)[https://microboone-docdb.fnal.gov/cgi-bin/private/RetrieveFile?docid=18046] talk.
+
+
+
 
    
