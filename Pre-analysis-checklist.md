@@ -19,6 +19,7 @@
 ### What is the `fluxrw.root` file
 * This file contains the mcc8 era "bnbcorrection weight" which must be applied per event to correct an issue found in the BNB flux modelling.
 
-
+## Notebook
+* You may find this notebook useful [here](https://www.nevis.columbia.edu/~vgenty/public/bbbb.html)
 
 
