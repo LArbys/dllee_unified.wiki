@@ -1,3 +1,29 @@
+Table of Contents
+=================
+
+  * [How can I learn what is possible with this software package?](#how-can-i-learn-what-is-possible-with-this-software-package)
+  * [How to setup the dllee_unified software](#how-to-setup-the-dllee_unified-software)
+  * [How to edit the singularity image file](#how-to-edit-the-singularity-image-file)
+  * [How to run the LArCV event display](#how-to-run-the-larcv-event-display)
+  * [How to run standalone vertexing](#how-to-run-standalone-vertexing)
+  * [Dumping the image on your local machine](#dumping-the-image-on-your-local-machine)
+  * [How to edit the vertexing code (where is it's home?)](#how-to-edit-the-vertexing-code-where-is-its-home)
+  * [Converting the PKL file to a ROOT file](#converting-the-pkl-file-to-a-root-file)
+  * [Location of 1e1p analysis code](#location-of-1e1p-analysis-code)
+  * [What is this cosmic ray tagging algorithm?](#what-is-this-cosmic-ray-tagging-algorithm)
+  * [Executing the 1e1p analysis outside DL production](#executing-the-1e1p-analysis-outside-dl-production)
+  * [Running the LArLite based shower reco code](#running-the-larlite-based-shower-reco-code)
+  * [Running the Flash Match after the 1e1p analysis](#running-the-flash-match-after-the-1e1p-analysis)
+  * [1e1p analysis variables for nue selection](#1e1p-analysis-variables-for-nue-selection)
+  * [Connecting to Tufts and Production Data Location](#connecting-to-tufts-and-production-data-location)
+  * [Using the hopper machine](#using-the-hopper-machine)
+  * [Playing with the 1e1p pickle file](#playing-with-the-1e1p-pickle-file)
+  * [Cut based 1e1p analysis](#cut-based-1e1p-analysis)
+  * [Dumping data from DL Production](#dumping-data-from-dl-production)
+  * [Making the stacked plot](#making-the-stacked-plot)
+  * [Using Zarko's tool](#using-zarkos-tool)
+  * [Likelihood based 1e1p analysis](#likelihood-based-1e1p-analysis)
+
 ## How can I learn what is possible with this software package?
 There is a tutorial for LArCV & LArOpenCV located on the MicroBooNE GPVM machines
 
