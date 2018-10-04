@@ -1,0 +1,24 @@
+## test20
+Latest release of DL production, no changes to the vertexing or NueID codes. Adrien has reverted the tracker back to `test17_tracker_c` / `test17_tracker_d`.
+* `test20` : nominal vertex
+* `test20_tracker_a` : nominal tracker (see above)
+* `test20_nueid_a` : nominal nue reco
+* `test20_likelihood_aa` : nominal likelihood
+* `test20_likelihood_aab` : Integration of nue likelihood selection & final file into production
+* `test20_likelihood_aac` : Update of "andy file" for event weight output
+* `test20_likelihood_aad` : Fix for nue likelihood selection S/B => np.log(S/B)
+
+
+***
+
+* `test20_nueid_b` : require Y plane cluster
+* `test20_likelihood_abd` : tracker version a, nueid version b, likelihood version d
+
+
+## test20_nothrumu
+Vertexing code run without the ThruMu pixels masked. The tracker has been run with ThruMu pixels masked.
+
+* `test20_nothrumu`
+* `test20_nothrumu_tracker_a`
+* `test20_nothrumu_nueid_tracker_a`
+* `test20_nothrumu_likelihood_aa`
