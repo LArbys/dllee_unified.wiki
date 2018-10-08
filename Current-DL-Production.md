@@ -11,8 +11,10 @@ Latest release of DL production, no changes to the vertexing or NueID codes. Adr
 
 ***
 
-* `test20_nueid_b` : require Y plane cluster
+* `test20_nueid_b` : require Y plane cluster, mcc8v6_extbnb broken
+* `test20_nueid_c` : require Y plane cluster, reprocess mcc8v6_extbnb
 * `test20_likelihood_abd` : tracker version a, nueid version b, likelihood version d
+* `test20_likelihood_acd` : tracker version a, nueid version c, likelihood version d
 
 
 ## test20_nothrumu
