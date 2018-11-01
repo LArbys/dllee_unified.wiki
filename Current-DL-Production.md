@@ -24,3 +24,11 @@ Vertexing code run without the ThruMu pixels masked. The tracker has been run wi
 * `test20_nothrumu_tracker_a`
 * `test20_nothrumu_nueid_tracker_a`
 * `test20_nothrumu_likelihood_aa`
+
+## test20_nu_only
+Vertexing code run on MC samples with cosmic ray pixels removed from the image. Runs exists for mcc8v4_cocktail_p0X and mcc8v7_nue_intrinsic_overlay
+
+* `test20_nu_only` -- with "true" SSNet
+* `test20_nu_only_cosmic` -- ... with ThruMu tagging
+* `test20_nu_only_ssnet` -- with real SSNet
+* `test20_nu_only_ssnet_cosmic` -- .. with ThruMu tagging
