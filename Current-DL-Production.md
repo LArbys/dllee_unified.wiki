@@ -32,3 +32,11 @@ Vertexing code run on MC samples with cosmic ray pixels removed from the image. 
 * `test20_nu_only_cosmic` -- ... with ThruMu tagging
 * `test20_nu_only_ssnet` -- with real SSNet
 * `test20_nu_only_ssnet_cosmic` -- .. with ThruMu tagging
+
+## test21
+Re-run of frozen software release for the MCC9 mega retreat. These samples support plots which go into the Oscillations meeting talk on 11/30/2018.
+* `test21` : nominal vertex
+* `test21_tracker_a` : nominal tracker (see above)
+* `test21_nueid_a` : nominal nue reco
+* `test21_likelihood_aaa` : nominal likelihood
+* `test21_likelihood_aab` : including BDT score into final nue pickle file
