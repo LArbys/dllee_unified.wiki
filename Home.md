@@ -16,9 +16,11 @@ A collection of software.
 
 
 ## How can I learn?
-There is a tutorial for LArCV & LArOpenCV located on the MicroBooNE GPVM machines
+* There is a tutorial for LArCV & LArOpenCV located on the MicroBooNE GPVM machines
 
-`/uboone/data/users/vgenty/movies/DL_Tutorial_08162017`
+      `/uboone/data/users/vgenty/movies/DL_Tutorial_08162017`
+
+* [Slides that present a quick introduction to the code](https://github.com/LArbys/dllee_unified/wiki/Introduction-to-the-code)
 
 
 ## How can I do it?
