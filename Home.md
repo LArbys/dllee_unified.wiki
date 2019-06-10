@@ -24,6 +24,7 @@ There is a tutorial for LArCV & LArOpenCV located on the MicroBooNE GPVM machine
 ## How can I do it?
 
 * [Build the DLLEE_UNIFIED repo on the UB GPVM](https://github.com/LArbys/dllee_unified/wiki/Building-on-the-UB-GPVM)
+* [Build the DLLEE_UNIFIED LArSoft module on the UB GPVM](https://github.com/LArbys/dllee_unified/wiki/Build-the-LArSoft-DL-Integration-Module)
 * Setup the DLLEE-Pubs "stage1" production (tagger+ssnet) for some set of files [here](https://github.com/LArbys/dllee_unified/wiki/Stage-1-(tagger-ssnet)-Production-using-DLLEE-Pubs)
 * Learn how to run downstream production [here](https://github.com/LArbys/dllee_unified/wiki/Downstream-Production)
 * Learn how to interpret the analysis output file [here](https://github.com/LArbys/dllee_unified/wiki/Final-File-Output-Format) 
