@@ -70,6 +70,6 @@ source configure.sh
 
 ## Build
 
-    source build_for_ups.sh
+    source build.sh
 
 
