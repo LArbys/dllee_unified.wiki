@@ -58,7 +58,7 @@ setup opencv v3_4_2 -q e17
 
 ### OpenCV
 
-    setup opencv v3_4_6 -q e17
+    setup opencv v3_4_2 -q e17
     
 
 ## Configure the shell (should do this each time you use the repo)
