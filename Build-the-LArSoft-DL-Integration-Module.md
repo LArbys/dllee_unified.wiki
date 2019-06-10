@@ -2,7 +2,7 @@
 
 setup the uboone cvmfs
 
-    source /cfms/uboone.cvmfs.gov/products/setup
+    source /cvmfs/uboone.opensciencegrid.org/products/setup_uboone.sh
 
 Make a folder somewhere in your `/uboone/app` location
 
