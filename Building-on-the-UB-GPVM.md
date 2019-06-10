@@ -11,7 +11,10 @@ First, clone the repository and setup the submodules. Best to work on `/uboone/a
 
 ## Setup the submodules (only do this the first time you build the repo.)
 
+Go into the `dllee_unified` folder.
+
 ```
+[ tmw@uboonebuild01 larbys ]$ cd dllee_unified
 [ tmw@uboonebuild01 dllee_unified ]$ git submodule init
 Submodule 'Geo2D' (https://github.com/LArbys/Geo2D) registered for path 'Geo2D'
 Submodule 'LArCV' (https://github.com/LArbys/LArCV) registered for path 'LArCV'
@@ -25,6 +28,12 @@ Submodule 'larlitecv' (https://github.com/LArbys/larlitecv) registered for path 
 ## Setup dependencies using UPS
 
 Versions as of 6/9/2019 based off of products for uboonecode v08_00_00_13a. (setup implicitly gcc v7_3_0)
+
+First setup the uboonecode CVMFS product folder
+
+
+    source /cvmfs/uboone.opensciencegrid.org/products/setup_uboone.sh
+
 
 TL;DR
 
