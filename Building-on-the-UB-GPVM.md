@@ -21,7 +21,9 @@ Go into the `dllee_unified` folder.
 
 ## Setup dependencies using UPS
 
-Versions as of 6/9/2019 based off of products for uboonecode v08_00_00_13a. (setup implicitly gcc v7_3_0)
+Versions as of 6/9/2019 based off of products for uboonecode v08_00_00_13a. (setup implicitly gcc v7_3_0).
+
+Note, running `setup_fnal.sh` sets the following products up. Please run that. You can move onto the next step at that point.
 
 First setup the uboonecode CVMFS product folder
 
@@ -58,9 +60,16 @@ setup opencv v3_4_2 -q e17
 ## Configure the shell (should do this each time you use the repo)
 
 ```
-source setup_fnal.sh
 source configure.sh
 ```
+
+Note, when running the code or rebuilding, you need to also run
+
+```
+source setup_fnal.sh
+```
+
+again.
 
 ## Build
 
