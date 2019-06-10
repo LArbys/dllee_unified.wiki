@@ -16,12 +16,6 @@ Go into the `dllee_unified` folder.
 ```
 [ tmw@uboonebuild01 larbys ]$ cd dllee_unified
 [ tmw@uboonebuild01 dllee_unified ]$ git submodule init
-Submodule 'Geo2D' (https://github.com/LArbys/Geo2D) registered for path 'Geo2D'
-Submodule 'LArCV' (https://github.com/LArbys/LArCV) registered for path 'LArCV'
-Submodule 'LArOpenCV' (https://github.com/NevisUB/LArOpenCV) registered for path 'LArOpenCV'
-Submodule 'cilantro' (https://github.com/nutufts/cilantro) registered for path 'cilantro'
-Submodule 'larlite' (https://github.com/LArLight/larlite) registered for path 'larlite'
-Submodule 'larlitecv' (https://github.com/LArbys/larlitecv) registered for path 'larlitecv'
 [ tmw@uboonebuild01 dllee_unified ]$ git submodule update
 ```
 
@@ -70,6 +64,6 @@ source configure.sh
 
 ## Build
 
-    source build.sh
+    source build_fnal.sh
 
 
