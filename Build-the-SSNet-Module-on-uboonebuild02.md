@@ -64,8 +64,7 @@ Now, we build the module
 This will cover instructions to run it interactively (again on uboonebuild02).
 
 A path to an example file can be found here (for now):
-
-    /pnfs/uboone/overlay/uboone/reconstructed/prod_v08_00_00_13/prodgenie_bnb_nu_uboone_overlay_mcc9.0/run1_reco2
+     /pnfs/uboone/overlay/uboone/reconstructed/prod_v08_00_00_13/prodgenie_bnb_nu_uboone_overlay_mcc9.0/run1_reco2/PhysicsRun-2016_8_2_10_36_38-0007026-00160_20160813T070149_ext_unbiased_20160813T111553_merged_gen_20190525T040107_g4_detsim_mix_r1a_r1b_postdlmctruth_440a0ea3-9911-41ad-bd28-f581baeb8e2d.root
 
 First, we need to place the weight files. Copies are stored at:
 
@@ -81,6 +80,11 @@ total 354M
 
 When the code runs, these files will be searched for in the `FHICL_FILE_PATH` (until someone asks us to do this in a less hacky way).
     
+An example driver fcl file is located in the module's directory: `ubcv/ubcv/dlintegration`
+
+    lar -c dl_driver_cpu.fcl -s /pnfs/uboone/overlay/uboone/reconstructed/prod_v08_00_00_13/prodgenie_bnb_nu_uboone_overlay_mcc9.0/run1_reco2/PhysicsRun-2016_8_2_10_36_38-0007026-00160_20160813T070149_ext_unbiased_20160813T111553_merged_gen_20190525T040107_g4_detsim_mix_r1a_r1b_postdlmctruth_440a0ea3-9911-41ad-bd28-f581baeb8e2d.root
+
+
 
 
 
