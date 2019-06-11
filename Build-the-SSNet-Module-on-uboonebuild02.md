@@ -43,7 +43,7 @@ Next, get the source code, as we'll be setting up a non-tagged branch (for now).
     mrb g uboonecode
     mrb g ubcv
     cd uboonecode 
-    git checkout -b v08_00_00_13a v08_00_0013a
+    git checkout -b v08_00_00_13a v08_00_00_13a
     cd ../ubcv
     git checkout feature/tmw_ubdl_ssnetintegration
     git submodule init
