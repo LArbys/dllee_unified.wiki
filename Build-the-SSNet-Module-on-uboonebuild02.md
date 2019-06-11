@@ -13,6 +13,8 @@ If you have already built, to setup the code to run (or to do more dev and rebui
 
 If no errors are reported, you are good to go. :partyparrot:
 
+Note: its important not to `setup uboonecode`. Right now, since this is a special branch with different UPS dependencies, if you setup uboonecode, you'll setup old larcv, which will cause problems. (See section on issues below.)
+
 # Starting a new build
 
 ## Create a new folder for your code
@@ -124,6 +126,20 @@ c.Draw()
 hshower.Draw("colz")
 ```
 
+# Known errors
+
+## Symbol from old larcv library (`larcv.so`) being imported.
+
+```
+---- FatalRootError BEGIN
+  Fatal Root Error: @SUB=TInterpreter::ReadRootmapFile
+  class  larcv::CCIncFilter found in liblarcv.so  is already in libLArCVApp_Filter.so 
+---- FatalRootError END
+```
+
+Also shows up as a mess of ROOT cling errors and warnings whern running `from larcv import larcv` in python.
+
+If this happens, try exiting your terminal and resetting up the build using the instructions in the first section.  Often, when you first setup and build, you'll have this issue.
 
 
     
