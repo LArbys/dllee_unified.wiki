@@ -107,7 +107,7 @@ io.initialize()
 io.read_entry(0)
 ev_shower = io.get_data(larcv.kProductImage2D,"ssnetshower")
 larcv.load_rootutil() # simple utilities for visualizing
-hshower = larcv.as_th2d( ev_shower.Image2DArray().at(2) )
+hshower = larcv.as_th2d( ev_shower.Image2DArray().at(2), "hshower" )
 c = rt.TCanvas("c","",800,600) # hope you logged in with -X and have a fast connction
 c.Draw()
 hshower.Draw("colz")
