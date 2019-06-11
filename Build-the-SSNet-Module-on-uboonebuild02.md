@@ -91,7 +91,27 @@ An example driver fcl file is located in the module's directory: `ubcv/ubcv/dlin
 
     lar -c dl_driver_cpu.fcl -s /pnfs/uboone/overlay/uboone/reconstructed/prod_v08_00_00_13/prodgenie_bnb_nu_uboone_overlay_mcc9.0/run1_reco2/PhysicsRun-2016_8_2_10_36_38-0007026-00160_20160813T070149_ext_unbiased_20160813T111553_merged_gen_20190525T040107_g4_detsim_mix_r1a_r1b_postdlmctruth_440a0ea3-9911-41ad-bd28-f581baeb8e2d.root
 
+## "Quickly" Check out the image output
 
+We will do this in python, using the `larcv` python bindings
+
+```
+python
+import ROOT as rt
+from larcv import larcv
+import os
+os.system("ls") # this is just to look for the file name if you forgot
+io = larcv.IOManager()
+io.add_in_file("out_larcv_test.root")
+io.initialize()
+io.read_entry(0)
+ev_shower = io.get_data(larcv.kProductImage2D,"ssnetshower")
+larcv.load_rootutil() # simple utilities for visualizing
+hshower = larcv.as_th2d( ev_shower.Image2DArray().at(2) )
+c = rt.TCanvas("c","",800,600) # hope you logged in with -X and have a fast connction
+c.Draw()
+hshower.Draw("colz")
+```
 
 
 
