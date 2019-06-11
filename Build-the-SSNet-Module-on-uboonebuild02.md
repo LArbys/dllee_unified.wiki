@@ -87,7 +87,7 @@ When the code runs, these files will be searched for in the `FHICL_FILE_PATH` (u
     export FHICL_FILE_PATH=/uboone/app/users/tmw/dl_model_files/ubssnet:$FHICL_FILE_PATH
 
 
-An example driver fcl file is located in the module's directory: `ubcv/ubcv/dlintegration`
+An example driver fcl file is located in the module's directory: `ubcv/ubcv/ubdlintegration`
 
     lar -c dl_driver_cpu.fcl -s /pnfs/uboone/overlay/uboone/reconstructed/prod_v08_00_00_13/prodgenie_bnb_nu_uboone_overlay_mcc9.0/run1_reco2/PhysicsRun-2016_8_2_10_36_38-0007026-00160_20160813T070149_ext_unbiased_20160813T111553_merged_gen_20190525T040107_g4_detsim_mix_r1a_r1b_postdlmctruth_440a0ea3-9911-41ad-bd28-f581baeb8e2d.root
 
