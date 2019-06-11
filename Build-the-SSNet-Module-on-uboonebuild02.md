@@ -63,8 +63,23 @@ Now, we build the module
 
 This will cover instructions to run it interactively (again on uboonebuild02).
 
-First, we need to place the weight files.
+A path to an example file can be found here (for now):
 
+    /pnfs/uboone/overlay/uboone/reconstructed/prod_v08_00_00_13/prodgenie_bnb_nu_uboone_overlay_mcc9.0/run1_reco2
+
+First, we need to place the weight files. Copies are stored at:
+
+```
+[ tmw@uboonebuild01 ubssnet ]$ pwd
+/uboone/app/users/tmw/dl_model_files/ubssnet
+[ tmw@uboonebuild01 ubssnet ]$ ls -lh
+total 354M
+-rw-r--r-- 1 tmw microboone 59M Mar  7 19:01 mcc8_caffe_ubssnet_plane0.pytorchscript
+-rw-r--r-- 1 tmw microboone 59M Mar  7 19:01 mcc8_caffe_ubssnet_plane1.pytorchscript
+-rw-r--r-- 1 tmw microboone 59M Mar  7 19:01 mcc8_caffe_ubssnet_plane2.pytorchscript
+```
+
+When the code runs, these files will be searched for in the `FHICL_FILE_PATH` (until someone asks us to do this in a less hacky way).
     
 
 
