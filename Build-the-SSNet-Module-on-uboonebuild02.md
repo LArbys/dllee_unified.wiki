@@ -29,6 +29,10 @@ To setup uboonecode
 
     setup uboonecode v08_00_00_13a -q e17:prof
 
+and then setup a new build environment
+
+     mrb newDev
+
 Setup the local products folder (note that the version will change)
 
     source localProducts_larsoft_v08_05_00_06_e17_prof/setup
