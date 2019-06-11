@@ -2,6 +2,17 @@
 
 This machine runs *SL7*, which is required for running `pytorch`.
 
+# Re-setup the build
+
+If you have already built, to setup the code to run (or to do more dev and rebuild), do the following steps.
+
+      source /cvmfs/uboone.opensciencegrid.org/products/setup_uboone.sh
+      cd [the folder the code lived in]
+      source localProducts_larsoft_v08_05_00_06_e17_prof/setup
+      mrbsetenv
+
+If no errors are reported, you are good to go. :partyparrot:
+
 # Starting a new build
 
 ## Create a new folder for your code
