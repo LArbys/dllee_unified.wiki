@@ -29,6 +29,10 @@ To setup uboonecode
 
     setup uboonecode v08_00_00_13a -q e17:prof
 
+Setup the local products folder (note that the version will change)
+
+    source localProducts_larsoft_v08_05_00_06_e17_prof/setup
+
 Next, get the source code, as we'll be setting up a non-tagged branch (for now). Note that this will get merged into the main tagged brances at some point. Go to the `srcs` directory and
 
     cd srcs
@@ -41,12 +45,21 @@ Next, get the source code, as we'll be setting up a non-tagged branch (for now).
     git submodule init
     git submodule update
 
+Setup the environment
+
+    mrbsetenv
+    
+
+
 Now, we build the module
 
     mrb i
 
-## Running the module
+## Running the module: CPU mode
 
+This will cover instructions to run it interactively (again on uboonebuild02).
+
+First, we need to place the weight files.
 
     
 
