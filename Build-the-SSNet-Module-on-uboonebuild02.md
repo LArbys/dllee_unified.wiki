@@ -14,7 +14,7 @@ This should probably be in your `/uboone/app` folder: `/uboone/app/users/[your u
 
 setup uboone cvmfs
 
-    source /cvmfs/uboone.opensciencegrid.org/products/setup
+    source /cvmfs/uboone.opensciencegrid.org/products/setup_uboone.sh
 
 We setup `uboonecode`. Note that the version used below is current as of 6/11/2019. This updates over time.  You can get a list of versions using
 
