@@ -1,5 +1,16 @@
 *IMPORTANT*: You need to be able to log into `uboonebuild02.fnal.gov`.
 
+*UPDATES*: 
+
+* The code has been moved to a new branch and rebased to v08_00_00_15. Please rebuild your code. The instructions below have been updated accordingly.
+* There are now more than one Network that can be run.  Please make sure the example driver fcl file, `dl_driver_server.fcl', has 'DoNotRun' for all networks except for SSNet. The relevant portion of the fcl file should look like:
+
+        SSNetMode:           "Server"
+        LArFlowMode:         "DoNotRun"
+        InfillMode:          "DoNotRun"
+        CosmicMRCNNMode:     "DoNotRun"
+
+
 This machine runs *SL7*, which is required for running `pytorch`.
 
 # Re-setup the build
@@ -8,7 +19,7 @@ If you have already built, to setup the code to run (or to do more dev and rebui
 
       source /cvmfs/uboone.opensciencegrid.org/products/setup_uboone.sh
       cd [the folder the code lived in]
-      source localProducts_larsoft_v08_05_00_06_e17_prof/setup
+      source localProducts_larsoft_v08_05_00_08_e17_prof/setup
       mrbsetenv
 
 If no errors are reported, you are good to go. :partyparrot:
@@ -34,13 +45,13 @@ We setup `uboonecode`. Note that the version used below is current as of 6/11/20
 ```
 [ neutrinoperson@uboonebuild02 uboonecode ]$ ups list -aK+ uboonecode
 ...
-"uboonecode" "v08_00_00_13a" "Linux64bit+3.10-2.17" "e17:prof" "" 
+"uboonecode" "v08_00_00_15" "Linux64bit+3.10-2.17" "e17:prof" "" 
 ...
 ```
 
 To setup uboonecode
 
-    setup uboonecode v08_00_00_13a -q e17:prof
+    setup uboonecode v08_00_00_15 -q e17:prof
 
 and then setup a new build environment
 
@@ -48,19 +59,22 @@ and then setup a new build environment
 
 Setup the local products folder (note that the version will change)
 
-    source localProducts_larsoft_v08_05_00_06_e17_prof/setup
+    source localProducts_larsoft_v08_05_00_08_e17_prof/setup
 
 Next, get the source code, as we'll be setting up a non-tagged branch (for now). Note that this will get merged into the main tagged brances at some point. Go to the `srcs` directory and
 
     cd srcs
     mrb g uboonecode
     mrb g ubcv
+    mrb g ublite
     cd uboonecode 
-    git checkout -b v08_00_00_13a v08_00_00_13a
+    git checkout -b v08_00_00_dl_br v08_00_00_dl_br
     cd ../ubcv
-    git checkout feature/tmw_ubdl_ssnetintegration
+    git checkout -b v08_00_00_dl_br v08_00_00_dl_br
     git submodule init
     git submodule update
+    cd ../ublite
+    git checkout -b v08_00_00_dl_br v08_00_00_dl_br
 
 Setup the environment
 
