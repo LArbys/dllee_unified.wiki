@@ -1,6 +1,6 @@
-*IMPORTANT*: You need to be able to log into `uboonebuild02.fnal.gov`.
+**IMPORTANT**: You need to be able to log into `uboonebuild02.fnal.gov`.
 
-*UPDATES*: 
+**UPDATES**: 
 
 * The code has been moved to a new branch and rebased to v08_00_00_15. Please rebuild your code. The instructions below have been updated accordingly.
 * There are now more than one Network that can be run.  Please make sure the example driver fcl file, `dl_driver_server.fcl', has 'DoNotRun' for all networks except for SSNet. The relevant portion of the fcl file should look like:
