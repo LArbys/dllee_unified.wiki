@@ -34,6 +34,7 @@ A collection of software.
 * Find out the status of production processing [here](http://nudot.lns.mit.edu/taritree/dlleepubsummary.html).
 * Dump out png of an event [here](https://github.com/LArbys/dllee_unified/wiki/Dumping-the-Image).
 * Xfer files with xrootd to tufts [here](https://github.com/LArbys/singularity-xrootd)
+* [Setup certificates to access nudot/PUBS DB](https://github.com/LArbys/dllee_unified/wiki/update-the-certificates-to-access-nudot)
 
 ## Production/PUBS topics
 
