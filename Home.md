@@ -46,7 +46,7 @@ A collection of software.
 
 ## Reference Topics
 
-* MicroBooNE [times](https://github.com/LArbys/dllee_unified/wiki/Overview-of-Timing-in-MicroBooNE)
+* MicroBooNE simulation [time definition](https://github.com/LArbys/dllee_unified/wiki/Overview-of-Timing-in-MicroBooNE)
 * Interaction codes
 
 ***
