@@ -25,6 +25,7 @@ A collection of software.
 
 ## How can I do it?
 
+* [Create/Renew a Tufts HPC account](https://github.com/LArbys/dllee_unified/wiki/Steps-for-Creating-Renewing-a-Tufts-HPC-account)
 * [Build the DLLEE_UNIFIED repo on the UB GPVM](https://github.com/LArbys/dllee_unified/wiki/Building-on-the-UB-GPVM)
 * [Build the DLLEE_UNIFIED LArSoft module on the UB GPVM](https://github.com/LArbys/dllee_unified/wiki/Build-the-LArSoft-DL-Integration-Module)
 * Setup the DLLEE-Pubs "stage1" production (tagger+ssnet) for some set of files [here](https://github.com/LArbys/dllee_unified/wiki/Stage-1-(tagger-ssnet)-Production-using-DLLEE-Pubs)
