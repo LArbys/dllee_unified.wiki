@@ -98,7 +98,49 @@ Here are the parameters
 
 |  Parameter | explanation |
 | ---------- | ----------- |
-
+|  module_type  |  Name of art producer: "DLInterface" |
+| Verbosity | Level of verbosity: 2=Normal, 1=Info, 0=Debug |      0
+| WireProducerName |  art data product that contains (deconvolved) wire responses. [Default: "butcher"] |
+| OutputProducerName| name of art data product [Default: "ssnet"] |
+| larliteOutputFile | name of output larlite file [Default: "larlite_larflow.root"] |
+| SuperaConfigFile |  configuration file for processes to convert art data into LArCV data [Default: "supera_ssnetinterface.fcl" ] |
+| PixelThresholdsForSavedScoresPerPlane | only save SSNet scores for pixels above these values for each plane. [Default: [10.0,10.0,10.0] ] |
+| DoWholeImageCrop | |
+| DoFlashROICrop | |
+| OpFlashProducerName | [Default: "simpleFlashBeam"] |
+| SSNetCropMethod | Default[ "FlashCROI" ] |
+| UBCropConfig |   "ubcrop.fcl" |
+| SaveDetsplitImagesInput |  false |
+| SaveNetOutSplitImagesOutput | false |
+| SSNetMode |    "DoNotRun" |
+| LArFlowMode |  "DoNotRun" |
+| InfillMode  |  "PyTorchCPU" |
+| CosmicMRCNNMode | "PyTorchCPU" |
+| SparseSSNetMode | "PyTorchCPU" |
+| ServerConfiguration | ```{
+    BrokerAddress: "tcp://nudot.lns.mit.edu"
+    BrokerPort: "6000"
+    RequestTimeoutSecs: 300
+    RequestMaxTries: 3
+    MaxBrokerReconnects: 3
+  }``` |
+| MCC8SSNetScript | ```["mcc8_caffe_ubssnet_plane0.pytorchscript",
+                    "mcc8_caffe_ubssnet_plane1.pytorchscript",
+                    "mcc8_caffe_ubssnet_plane2.pytorchscript"]``` |
+| CosmicMRCNN_WeightFiles | ```["mcc8_mrcnn_plane0_weightsonly.pt",
+                            "mcc8_mrcnn_plane1_weightsonly.pt",
+                            "mcc8_mrcnn_plane2_weightsonly.pt"]``` |
+| CosmicMRCNN_ConfigFiles | ```["mills_config_0.yaml",
+                            "mills_config_1.yaml",
+                            "mills_config_2.yaml"]``` |
+| SparseInfill_WeightFiles | ```["sparseinfill_uplane_test.tar",
+                             "sparseinfill_vplane_test.tar",
+                             "sparseinfill_yplane_test.tar"]``` |
+| SparseInfillOnlyCROI | true |
+| InfillCropConfig |  "infill_split.fcl" |
+| SparseSSNet_WeightFiles | ```["sparse_uresnet_plane0_16filter_6layers_22999.ckpt",
+                            "sparse_uresnet_plane1_16filter_6layers_31999.ckpt",
+                            "sparse_uresnet_plane2_16filter_6layers_36999.ckpt"]``` |
 
 ## "Quickly" Check out the image output
 
