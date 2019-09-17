@@ -12,7 +12,7 @@ Make a folder somewhere in your `/uboone/app` location
   
 Setup uboonecode version you want
 
-    setup uboonecode v08_00_00_13a -q e17:prof
+    setup uboonecode v08_00_00_20 -q e17:prof
 
 Start a new dev environment for MRB
 
@@ -27,15 +27,18 @@ Get the sources
     cd srcs
     mrb g uboonecode
     mrb g ubcv
+    mrb g ublite
 
 The key repository is `ubcv`. This contains the integration modules.
 
 Go into `uboonecode` and `ubcv` and setup the right branches
 
     cd uboonecode
-    git checkout -b v08_00_00_13a v08_00_00_13a
+    git checkout -b v08_00_00_dl_br_rc0 v08_00_00_dl_br_rc0
     cd ../ubcv
-    git checkout tmw_dllee_integration
+    git checkout -b v08_00_00_dl_br_rc0 v08_00_00_dl_br_rc0
+    cd ../larlite
+    git checkout -b v08_00_00_dl_br_rc0 v08_00_00_dl_br_rc0
 
 Setup the environment
 
