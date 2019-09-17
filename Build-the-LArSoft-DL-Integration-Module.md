@@ -12,7 +12,7 @@ Make a folder somewhere in your `/uboone/app` location
   
 Setup uboonecode version you want
 
-    setup uboonecode v08_00_00_20 -q e17:prof
+    setup uboonecode v08_00_00_21 -q e17:prof
 
 Start a new dev environment for MRB
 
