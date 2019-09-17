@@ -117,13 +117,7 @@ Here are the parameters
 | InfillMode  |  "PyTorchCPU" |
 | CosmicMRCNNMode | "PyTorchCPU" |
 | SparseSSNetMode | "PyTorchCPU" |
-| ServerConfiguration | ```{
-    BrokerAddress: "tcp://nudot.lns.mit.edu"
-    BrokerPort: "6000"
-    RequestTimeoutSecs: 300
-    RequestMaxTries: 3
-    MaxBrokerReconnects: 3
-  }``` |
+| ServerConfiguration | |
 | MCC8SSNetScript | |
 | CosmicMRCNN_WeightFiles |  |
 | CosmicMRCNN_ConfigFiles | |
