@@ -46,13 +46,13 @@ We setup `uboonecode`. Note that the version used below is current as of 6/11/20
 ```
 [ neutrinoperson@uboonebuild02 uboonecode ]$ ups list -aK+ uboonecode
 ...
-"uboonecode" "v08_00_00_15" "Linux64bit+3.10-2.17" "e17:prof" "" 
+"uboonecode" "v08_00_00_21" "Linux64bit+3.10-2.17" "e17:prof" "" 
 ...
 ```
 
 To setup uboonecode
 
-    setup uboonecode v08_00_00_15 -q e17:prof
+    setup uboonecode v08_00_00_21 -q e17:prof
 
 and then setup a new build environment
 
@@ -69,55 +69,36 @@ Next, get the source code, as we'll be setting up a non-tagged branch (for now).
     mrb g ubcv
     mrb g ublite
     cd uboonecode 
-    git checkout -b v08_00_00_dl_br v08_00_00_dl_br
+    git checkout -b v08_00_00_dl_br_rc0 v08_00_00_dl_br_rc0
     cd ../ubcv
-    git checkout -b v08_00_00_dl_br v08_00_00_dl_br
-    git submodule init
-    git submodule update
+    git checkout -b v08_00_00_dl_br_rc0 v08_00_00_dl_br_rc0
     cd ../ublite
-    git checkout -b v08_00_00_dl_br v08_00_00_dl_br
+    git checkout -b v08_00_00_dl_br_rc0 v08_00_00_dl_br_rc0
 
 Setup the environment
 
     mrbsetenv
     
 
-
 Now, we build the module
 
-    mrb i
+    mrb i -j4
 
 ## Running the module: CPU mode
 
 This will cover instructions to run it interactively (again on uboonebuild02).
 
-A path to an example file can be found here (for now):
-
-```
-/pnfs/uboone/overlay/uboone/reconstructed/prod_v08_00_00_13/prodgenie_bnb_nu_uboone_overlay_mcc9.0/run1_reco2/PhysicsRun-2016_8_2_10_36_38-0007026-00160_20160813T070149_ext_unbiased_20160813T111553_merged_gen_20190525T040107_g4_detsim_mix_r1a_r1b_postdlmctruth_440a0ea3-9911-41ad-bd28-f581baeb8e2d.root
-```
-
-First, we need to place the weight files. Copies are stored at:
-
-```
-[ tmw@uboonebuild01 ubssnet ]$ pwd
-/uboone/app/users/tmw/dl_model_files/ubssnet
-[ tmw@uboonebuild01 ubssnet ]$ ls -lh
-total 354M
--rw-r--r-- 1 tmw microboone 59M Mar  7 19:01 mcc8_caffe_ubssnet_plane0.pytorchscript
--rw-r--r-- 1 tmw microboone 59M Mar  7 19:01 mcc8_caffe_ubssnet_plane1.pytorchscript
--rw-r--r-- 1 tmw microboone 59M Mar  7 19:01 mcc8_caffe_ubssnet_plane2.pytorchscript
-```
-
-When the code runs, these files will be searched for in the `FHICL_FILE_PATH` (until someone asks us to do this in a less hacky way). You can prepend the above weight folder to the environment variable, or copy them to the directory you will run from.
-
-    
-    export FHICL_FILE_PATH=/uboone/app/users/tmw/dl_model_files/ubssnet:$FHICL_FILE_PATH
-
-
 An example driver fcl file is located in the module's directory: `ubcv/ubcv/ubdlintegration`
 
-    lar -c dl_driver_cpu.fcl -s /pnfs/uboone/overlay/uboone/reconstructed/prod_v08_00_00_13/prodgenie_bnb_nu_uboone_overlay_mcc9.0/run1_reco2/PhysicsRun-2016_8_2_10_36_38-0007026-00160_20160813T070149_ext_unbiased_20160813T111553_merged_gen_20190525T040107_g4_detsim_mix_r1a_r1b_postdlmctruth_440a0ea3-9911-41ad-bd28-f581baeb8e2d.root
+    lar -c dl_driver.fcl -s /pnfs/uboone/overlay/uboone/reconstructed/prod_v08_00_00_13/prodgenie_bnb_nu_uboone_overlay_mcc9.0/run1_reco2/PhysicsRun-2016_8_2_10_36_38-0007026-00160_20160813T070149_ext_unbiased_20160813T111553_merged_gen_20190525T040107_g4_detsim_mix_r1a_r1b_postdlmctruth_440a0ea3-9911-41ad-bd28-f581baeb8e2d.root
+
+The fcl that configures the module is `microboone_ubdl_module.fcl`
+
+Here are the parameters
+
+|  Parameter | explanation |
+| ---------- | ----------- |
+
 
 ## "Quickly" Check out the image output
 
