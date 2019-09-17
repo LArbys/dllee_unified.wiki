@@ -124,23 +124,13 @@ Here are the parameters
     RequestMaxTries: 3
     MaxBrokerReconnects: 3
   }``` |
-| MCC8SSNetScript | ```["mcc8_caffe_ubssnet_plane0.pytorchscript",
-                    "mcc8_caffe_ubssnet_plane1.pytorchscript",
-                    "mcc8_caffe_ubssnet_plane2.pytorchscript"]``` |
-| CosmicMRCNN_WeightFiles | ```["mcc8_mrcnn_plane0_weightsonly.pt",
-                            "mcc8_mrcnn_plane1_weightsonly.pt",
-                            "mcc8_mrcnn_plane2_weightsonly.pt"]``` |
-| CosmicMRCNN_ConfigFiles | ```["mills_config_0.yaml",
-                            "mills_config_1.yaml",
-                            "mills_config_2.yaml"]``` |
-| SparseInfill_WeightFiles | ```["sparseinfill_uplane_test.tar",
-                             "sparseinfill_vplane_test.tar",
-                             "sparseinfill_yplane_test.tar"]``` |
+| MCC8SSNetScript | |
+| CosmicMRCNN_WeightFiles |  |
+| CosmicMRCNN_ConfigFiles | |
+| SparseInfill_WeightFiles |  |
 | SparseInfillOnlyCROI | true |
 | InfillCropConfig |  "infill_split.fcl" |
-| SparseSSNet_WeightFiles | ```["sparse_uresnet_plane0_16filter_6layers_22999.ckpt",
-                            "sparse_uresnet_plane1_16filter_6layers_31999.ckpt",
-                            "sparse_uresnet_plane2_16filter_6layers_36999.ckpt"]``` |
+| SparseSSNet_WeightFiles | |
 
 ## "Quickly" Check out the image output
 
