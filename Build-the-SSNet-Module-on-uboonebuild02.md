@@ -2,13 +2,14 @@
 
 **UPDATES**: 
 
-* The code has been moved to a new branch and rebased to v08_00_00_15. Please rebuild your code. The instructions below have been updated accordingly.
-* There are now more than one Network that can be run.  Please make sure the example driver fcl file, `dl_driver_server.fcl', has 'DoNotRun' for all networks except for SSNet. The relevant portion of the fcl file should look like:
+* The code has been moved to a new branch and rebased to uboonecode v08_00_00_20. Please recheckout and rebuild your code. The instructions below have been updated accordingly.
+* There are now more than one Network that can be run.  Please make sure the example driver fcl file, `dl_driver.fcl', has 'DoNotRun' for all networks except for SSNet. The relevant portion of the fcl file should look like:
 
-        SSNetMode:           "Server"
+        SSNetMode:           "DoNotRun"
         LArFlowMode:         "DoNotRun"
         InfillMode:          "DoNotRun"
         CosmicMRCNNMode:     "DoNotRun"
+        SparseSSNetMode:     "PyTorchCPU"
 
 
 This machine runs *SL7*, which is required for running `pytorch`.
