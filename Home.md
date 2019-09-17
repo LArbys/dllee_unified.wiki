@@ -35,6 +35,7 @@ A collection of software.
 * Dump out png of an event [here](https://github.com/LArbys/dllee_unified/wiki/Dumping-the-Image).
 * Xfer files with xrootd to tufts [here](https://github.com/LArbys/singularity-xrootd)
 * [Setup certificates to access nudot/PUBS DB](https://github.com/LArbys/dllee_unified/wiki/update-the-certificates-to-access-nudot)
+* [Build uboonecode larsoft module that runs SSNet and other networks](https://github.com/LArbys/dllee_unified/wiki/Build-and-Run-the-SSNet-(and-other-Convolutional-Neural-Network)-Module(s)-on-uboonebuild02)
 
 ## Production/PUBS topics
 
