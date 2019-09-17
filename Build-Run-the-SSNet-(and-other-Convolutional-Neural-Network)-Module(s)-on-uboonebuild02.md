@@ -77,9 +77,12 @@ Next, get the source code, as we'll be setting up a non-tagged branch (for now).
 
 Setup the environment
 
+    unsetup larcv
+    unsetup larlite
     mrbsetenv
-    
 
+NOTE: the `unsetup` commands are important for now to avoid a potential error.
+    
 Now, we build the module
 
     mrb i -j4
@@ -162,6 +165,8 @@ hshower.Draw("colz")
 Also shows up as a mess of ROOT cling errors and warnings whern running `from larcv import larcv` in python.
 
 If this happens, try exiting your terminal and resetting up the build using the instructions in the first section.  Often, when you first setup and build, you'll have this issue.
+
+This is because when we first setup a copy of uboonecode before running `mrb newDev`, it setups an old copy of larcv which interferes with the currently used copy of larcv that is part of the ups product `ubdl`.
 
 
     
