@@ -108,7 +108,7 @@ Here are the parameters
 | larliteOutputFile | name of output larlite file [Default: "larlite_larflow.root"] |
 | SuperaConfigFile |  configuration file for processes to convert art data into LArCV data [Default: "supera_ssnetinterface.fcl" ] |
 | PixelThresholdsForSavedScoresPerPlane | only save SSNet scores for pixels above these values for each plane. [Default: [10.0,10.0,10.0] ] |
-| DoWholeImageCrop | |
+| DoWholeImageCrop | Nets often have to run on crops of the full image.  Split the whole  |
 | DoFlashROICrop | |
 | OpFlashProducerName | [Default: "simpleFlashBeam"] |
 | SSNetCropMethod | Default[ "FlashCROI" ] |
