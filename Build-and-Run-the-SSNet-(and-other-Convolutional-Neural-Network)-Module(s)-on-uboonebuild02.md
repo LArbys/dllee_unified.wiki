@@ -2,7 +2,7 @@
 
 **UPDATES**: 
 
-* The code has been moved to a new branch and rebased to uboonecode v08_00_00_20. Please recheckout and rebuild your code. The instructions below have been updated accordingly.
+* The code has been moved to a new branch and rebased to *uboonecode `v08_00_00_40a_dl`*. Please recheckout and rebuild your code. The instructions below have been updated accordingly.
 * There are now more than one Network that can be run.  Please make sure the example driver fcl file, `dl_driver.fcl', has 'DoNotRun' for all networks except for SSNet. The relevant portion of the fcl file should look like:
 
         SSNetMode:           "DoNotRun"
